@@ -1,9 +1,9 @@
 cask "aqbot" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.0.165"
-  sha256 arm:   "e4de13eec17ae63f2b7dfd2ccf56dbcb21deda1d568e76ae3efba94886a53027",
-         intel: "4136affe8068a1d90ca155e301ea771fa61fd41696828e6cd39720664bb69899"
+  version "0.0.167"
+  sha256 arm:   "7a51da1480c41a42538aa93fbc14a08c56680fce0408cf621b9d5ffee64f3c02",
+         intel: "51a42166351733a8994f65c46b4e97de0525bf43b2493df3609ee388302591b7"
 
   url "https://github.com/AQBot-Desktop/AQBot/releases/download/v#{version}/AQBot_#{version}_#{arch}.dmg"
   name "aqbot"
