@@ -1,9 +1,9 @@
 cask "dash-player" do
   arch arm: "arm64", intel: "x64"
 
-  version "6.22.0"
-  sha256 arm:   "0b75779a6533a1cb665161c19d093469be89cc886ecc0d1e7b4de112e116a38d",
-         intel: "f2b915f65463a2b69c13075d3472cb0799e80a868315d6e9db9c414a3e5c97dd"
+  version "6.23.0"
+  sha256 arm:   "51ac07dcd0e434d68b3819145238316391f4b062e16b402b9d4c6c9b6a69481d",
+         intel: "604cc4c80596b5259ef7654a5e9f23bdb16d467c8c7eb089713d97d814054a5a"
 
   url "https://github.com/solidSpoon/DashPlayer/releases/download/v#{version}/DashPlayer-#{version}-#{arch}.dmg"
   name "dash-player"
