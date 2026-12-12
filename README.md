@@ -89,7 +89,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [uPic](https://github.com/gee1k/uPic): 图床管理工具，最新版需要自己编译
 + [warden](https://github.com/SidhuK/WardenApp)
 + [WindInput](https://github.com/huanfeng/WindInput): macOS 输入法
-+ [Winc](https://github.com/DEEIX-AI/Winc): Rust 实现的原生代码编辑器
 + [Zyplayer](https://github.com/Hiram-Wong/ZyPlayer): 跨平台桌面端视频资源播放器,免费高颜值. 
 
 ## 部分安装脚本来源
@@ -120,3 +119,4 @@ Thanks.
 + [VimMotion](https://github.com/dwarvesf/VimMotionApp): 用键盘访问 macOS UI 元素，灵感来自 vim-easymotion & avy-mode
   - 上游仓库 dwarvesf/VimMotionApp 已删除（404），无可用下载源，故归档
 + [wiliwili](https://github.com/xfangfang/wiliwili): bilibil 第三方工具,piliplus 取代
++ [Winc](https://github.com/DEEIX-AI/Winc): Rust 实现的原生代码编辑器(目前官方源已经存在该包)
