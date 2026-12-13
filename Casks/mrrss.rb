@@ -1,6 +1,6 @@
 cask "mrrss" do
-  version "1.4.1"
-  sha256 "24b15022e49d7c3b930e886e0bd1bcdd45fbdc2b0a53c03bcf8ac599cdef6dd0"
+  version "1.4.4"
+  sha256 "8732df065d690ee88e9e1e72c262a8138c66727cd82d8cca511b176ab5ab7d7f"
 
   url "https://github.com/WCY-dt/MrRSS/releases/download/v#{version}/MrRSS-#{version}-darwin-universal.dmg"
   name "MrRSS"
