@@ -1,6 +1,6 @@
 cask "satelite" do
-  version "1.0.46"
-  sha256 "549fd2673f621d5fcba620ee050693fe0d5268becce6f0a327b712fe1eaccbc6"
+  version "1.0.48"
+  sha256 "80bd34f40b735dd97651219a385c629f947c77a046bd6756aac15bac3e627bc7"
 
   url "https://github.com/zn0wii/satelite-proxy/releases/download/v#{version}/Satelite_#{version}_aarch64.dmg"
   name "Satelite"
