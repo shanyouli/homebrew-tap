@@ -56,6 +56,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [apprhyme](https://github.com/canxin121/app_rhyme) 音乐播放器支持 酷狗，网易云音源
 + [aural](https://github.com/kartik-venugopal/aural-player): 音乐播放器
 + [bilibili-video-downloader](https://github.com/lanyeeee/bilibili-video-downloader) bilibili downloader 
++ [bilikit](https://github.com/shiinayane/BiliKit-Mac): 原生第三方 bilibili 扩展
 + [ccx-desktop](https://github.com/BenedictKing/ccx): AI API 代理与协议转换网关
 + [chatmlx](https://github.com/johnmai-dev/ChatMLX) MLX 语言模型，来自 hugging face
 + [clashbar](https://github.com/Sitoi/ClashBar) 有一个 clash 客户端
@@ -82,6 +83,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [Quickrecorder](https://github.com/lihaoyun6/QuickRecorder) QuickRecorder 录屏工具
 + [readest](https://github.com/readest/readest) Readest is a modern, feature-rich ebook reader
 + [RPCS3](https://rpcs3.net/) ps3 模拟器
++ [Runvitra](https://github.com/hjxwz123/Runvitra): 原生 macOS 任务管理器
 + [Ryujinx](https://ryujinx.org/): switch 模拟器
 + [snapbox](https://snapbox.app/): 依赖 ollama.app 的 ai 本地客户端， 可以使用 api
 + [spacepreview](https://spacepreview.likh.cn/): 空格键文件预览工具，临时签名未公证，首启需放行 Gatekeeper
@@ -100,6 +102,7 @@ Thanks.
 + [KRTirtho/homebrew-apps: Tap for hosting my app's Casks and formulas](https://github.com/KRTirtho/homebrew-apps/tree/main)
 + [lihaoyun6/homebrew-tap](https://github.com/lihaoyun6/homebrew-tap/tree/master)
 + [dwarvesf--homebrew-tap](https://github.com/dwarvesf/homebrew-tap)
++ [shiinayance-tap](https://github.com/shiinayane/homebrew-tap/blob/main/README.md): bilikit 脚本来自这里
 
 ## archive
 + [cc-switch](https://github.com/farion1231/cc-switch) The All-in-One Manager for Claude Code, Codex, Gemini CLI, OpenCode & OpenClaw
