@@ -4,7 +4,7 @@ cask "runvitra" do
 
   url "https://github.com/hjxwz123/Runvitra/releases/download/v#{version}/Runvitra.zip"
   name "Runvitra"
-  desc "native macOS task manager for processes, performance, fans, startup items, services, and users"
+  desc "Process, performance, fan, startup item, service, and user manager"
   homepage "https://github.com/hjxwz123/Runvitra/"
 
   livecheck do
