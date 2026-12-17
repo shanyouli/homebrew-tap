@@ -2,6 +2,7 @@ cask "lyricsx" do
   version "1.8.8,2933"
   sha256 "cb7c21f25e592530b0cc7120e0d649c901c0c9e5f7d1ee79d41a1e21ad8ccf21"
 
+  # NOTE: 目前 release 版本号不规则，导致无法自动更新到最新版本
   # url "https://github.com/MxIris-LyricsX-Project/LyricsX/releases/download/v#{version.csv.first}/LyricsX.#{version.csv.second}.zip"
   url "https://github.com/MxIris-LyricsX-Project/LyricsX/releases/download/v#{version.csv.first}/LyricsX_#{version.csv.first}%2B#{version.csv.second}.zip"
   name "LyricsX"
