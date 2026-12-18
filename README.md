@@ -54,7 +54,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [AirBattery](https://github.com/lihaoyun6/AirBattery): 在Mac上获取你所有设备的电量信息并显示在Dock / 状态栏 / 小组件上! 
 + [Alexandria](https://github.com/btpf/Alexandria): ebook reader tools
 + [apprhyme](https://github.com/canxin121/app_rhyme) 音乐播放器支持 酷狗，网易云音源
-+ [aural](https://github.com/kartik-venugopal/aural-player): 音乐播放器
 + [bilibili-video-downloader](https://github.com/lanyeeee/bilibili-video-downloader) bilibili downloader 
 + [bilikit](https://github.com/shiinayane/BiliKit-Mac): 原生第三方 bilibili 扩展
 + [ccx-desktop](https://github.com/BenedictKing/ccx): AI API 代理与协议转换网关
@@ -105,6 +104,7 @@ Thanks.
 + [shiinayance-tap](https://github.com/shiinayane/homebrew-tap/blob/main/README.md): bilikit 脚本来自这里
 
 ## archive
++ [aural](https://github.com/kartik-venugopal/aural-player): 音乐播放器，开发者不再维护
 + [cc-switch](https://github.com/farion1231/cc-switch) The All-in-One Manager for Claude Code, Codex, Gemini CLI, OpenCode & OpenClaw
 + [Calibre](https://calibre-ebook.com/dist/osx): 电子书阅读管理工具
 + [chatgpt](https://github.com/lencx/ChatGPT): lencx chatgpt 客户端
