@@ -5,7 +5,7 @@ cask "noda" do
   url "https://github.com/woodti/noda/releases/download/v#{version}/Noda-#{version}-arm64.dmg"
   name "Noda"
   name "诺达画板"
-  desc "Pure Swift local-first AI whiteboard & diagramming app for macOS"
+  desc "Pure Swift local-first AI whiteboard & diagramming app"
   homepage "https://github.com/woodti/noda"
 
   livecheck do

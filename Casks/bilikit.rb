@@ -8,7 +8,7 @@ cask "bilikit" do
   homepage "https://github.com/shiinayane/BiliKit-Mac"
 
   livecheck do
-    url "https://updates.shiinayane.com/appcast.xml"
+    url "https://updates.shiinayane.com/appcast.xml", user_agent: :browser
     strategy :sparkle
   end
 
