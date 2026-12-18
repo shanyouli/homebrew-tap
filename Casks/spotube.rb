@@ -1,6 +1,6 @@
 cask "spotube" do
-  version "5.1.2"
-  sha256 "27627dfd44190040af1a6ba6a86cdc4450399296a43a616940a94ae687ac0913"
+  version "6.2.0"
+  sha256 "fa4d430bbcc32f6eadfd2f4ef265fcc6960873cd82798bf380c37206ce2b53f3"
 
   url "https://github.com/team-spotube/spotube/releases/download/v#{version}/Spotube-macos-apple-silicon.dmg"
   name "Spotube"
@@ -13,9 +13,9 @@ cask "spotube" do
   end
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :monterey
 
-  app "spotube.app"
+  app "Spotube.app"
 
   zap trash: [
     "~/Library/Application Scripts/oss.krtirtho.spotube",
