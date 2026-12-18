@@ -1,6 +1,6 @@
 cask "bilikit" do
-  version "1.10.4,30"
-  sha256 "0c153f518e5e946130b6812fce21d939fa7a8b0672e1a0b28bd004f675eeb18c"
+  version "1.10.5,31"
+  sha256 "fc65e4fa300ea7ee47890a85f94a96d0baef3544fabb1b1ad3b14d8091669341"
 
   url "https://github.com/shiinayane/BiliKit-Mac/releases/download/v#{version.csv.first}/BiliKit-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "BiliKit"
@@ -14,7 +14,7 @@ cask "bilikit" do
 
   auto_updates false
   depends_on arch: :arm64
-  depends_on macos: :sequoia
+  depends_on macos: :golden_gate
 
   app "BiliKit.app"
 
