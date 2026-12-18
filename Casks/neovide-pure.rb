@@ -1,9 +1,9 @@
 cask "neovide-pure" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.17.2"
-  sha256 arm:   "45f6bbec3f067ae595578127249714411dc2a8fb37a34f598eb8175ac767ea7b",
-         intel: "3f81dce5f8507fa6602c5d194b79d28bc7d9c0bccb5b0380c5648bda25f22a76"
+  version "0.17.7"
+  sha256 arm:   "58c48de2d87d2ee396ee119d11b14e29259d9395cd609128613ce3fc2191be84",
+         intel: "10a2b79461e3f28fa8deffbfa11c9eb5a001c7843921f516156eb6364945f0a4"
 
   url "https://github.com/neovide/neovide/releases/download/#{version}/Neovide-#{arch}-apple-darwin.dmg"
   name "Neovide"
