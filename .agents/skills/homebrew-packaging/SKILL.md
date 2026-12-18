@@ -34,7 +34,7 @@ compatibility: 校验需要本机已安装 Homebrew 及其 Ruby 审计和样式�
 2. 不修改已安装 tap 的副本，不为文件级校验创建、替换或软链 tap，不混入用户已有改动。
 3. 不编造 SHA-256、Intel 下载 URL、bundle identifier、最低系统要求或清理路径。
 4. 不通过 `sha256 :no_check`、占位摘要、弱化系统要求或跳过审计掩盖缺失信息。
-5. 校验脚本缺少 Ruby 库时，先检查 Homebrew 自带 gem、`$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>` 和当前用户 gem 目录，优先复用或迁入缓存；不得未检查缓存就重新下载。只有确认依赖确实缺失时，才用 AskUserQuestion 询问是否授权安装，并说明依赖名与安装影响；获准后将 gem 安装到 Homebrew 缓存以便后续复用。未授权、安装失败或项目规则不允许时报告阻塞，不得绕过脚本或联网静默安装。
+5. Before validation, inspect the active Homebrew Ruby ABI and verify that RuboCop and all Bundler-resolved direct and transitive dependencies have compatible cached gemspecs and usable extensions. A cached RuboCop directory alone is insufficient. If versions are missing, mismatched, or resolving them could query RubyGems, stop before running the validator/style command; report the exact blocker and ask permission before installing or making any network request. Never let Bundler resolve or download dependencies implicitly.
 6. 下载完整安装包一律经 `scripts/inspect.rb`（落入 Homebrew 缓存 `~/Library/Caches/Homebrew/downloads/`，
    安装时命中缓存不重复下载）；禁止用 `curl`/`wget` 下载完整制品到临时目录。
    用 `curl` 只读查询元信息（API、响应头、文件大小等）不算下载制品，仍按联网授权约定执行。
@@ -193,11 +193,10 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/va
 - 退出码：`0` 全部通过，`1` 审计/样式失败，`2` 参数或环境错误。逐项修复并重跑相关文件。
 - 脚本按内容加载 cask/formula，执行严格审计后批量检查样式；不注册 tap，也不自行安装依赖。发现缺库时按下述缓存优先流程处理，再重跑同一验证命令。
 - 不重新生成 `brew ruby -e` 审计命令，不复制出第二套验证实现。Homebrew 内部 API 变化时修复附带脚本并运行测试。
-- **Ruby 库缓存优先**：使用 `brew ruby -e 'print RbConfig::CONFIG["ruby_version"]'` 获取版本，并先检查 `$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>/` 是否已有目标 gem/specification；同时检查 Homebrew 当前 Gem.path 与用户 gem 目录，已有库优先复用或复制进缓存，避免重新下载。安装确实缺失的库前先按硬边界第 5 条征得授权；获准后用与 `brew ruby` 相同的 Ruby 和 `gem install --install-dir "$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>" <gem>` 安装，确保目录与 Ruby ABI 版本一致。
-- Nix 管理的 Homebrew 若 `Gem.path` 仍落在只读 `/nix/store`，单设 `HOMEBREW_CACHE` 不会自动重定向 gem 目录。先确认 Nix Homebrew 是否已应用 gem 缓存补丁；未应用时可在 `/tmp` 建立可写 Homebrew 副本，仅修改副本的 `RUBY_BUNDLE_VENDOR_DIRECTORY` 指向 `$HOMEBREW_CACHE/vendor-bundle/ruby`，并使用当前 Homebrew Ruby 运行验证。不要改 `/nix/store` 或 Nix 配置。缓存目录应保留供后续验证复用。
+- **Ruby gem cache first:** determine the Homebrew Ruby ABI with `brew ruby -e 'print RbConfig::CONFIG["ruby_version"]'`. Inspect the active Homebrew `Gem.path`, `$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>`, and the user gem directory. Verify the versions required by the active Homebrew `Gemfile`/Bundler resolution, including transitive dependencies, gemspecs, and native extensions; merely finding a gem directory is not enough. Reuse compatible cached gems. If anything is absent or incompatible, do not run a command that may invoke Bundler resolution or contact RubyGems; report the missing/incompatible gems and request authorization before installing or accessing the network. With authorization, use the same Ruby to install into the ABI-matched cache with `gem install --install-dir "$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>" <gem>`.
+- **Nix-managed Homebrew:** setting `HOMEBREW_CACHE` alone does not redirect a read-only `/nix/store` gem path. If using a writable `/tmp` Homebrew copy, modify only that copy's `RUBY_BUNDLE_VENDOR_DIRECTORY` to point at the reusable cache. Before validation, prove the copy can use the complete compatible cached dependency set without Bundler fetching metadata or writing to the Nix store. If that cannot be established offline, stop and report validation as blocked; never use a failing Bundler run to discover missing dependencies.
 
-- 离线开关不是网络隔离：可信 Ruby 本身及依赖解析可能有额外行为，缺少本地依赖元数据时先报告；
-  不允许以“审计是离线的”为由放行隐含下载。无 Homebrew/校验依赖时明确标为未验证。
+- An offline flag is not network isolation. Dependency resolution may access remote metadata even when the requested audit is offline. Do not start validation until the complete compatible dependency set is verified locally; if that cannot be proven, stop before the command and request authorization rather than allowing an implicit fetch. Report unavailable Homebrew or validation dependencies as unverified.
 - tap 级审计和跨 OS × 架构模拟不在脚本范围内，也不作为本仓库验收手段；用户明确要求扩大检查时，先说明局限与联网代价再执行。
 - 本节的命令示例、退出码与 `--all` 规则与项目 `AGENTS.md` 的校验约定同源：修改任一处需同步另一处，避免两处漂移。
 

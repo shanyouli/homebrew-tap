@@ -38,6 +38,9 @@
 - 不使用已弃用的 `preflight` / `postflight`，改用 `preflight_steps` / `postflight_steps` /
   `uninstall_preflight_steps` / `uninstall_postflight_steps`。
 - 步骤中写文件用 `write_file`（默认 `base: :staged_path`，内容中 `#{appdir}` 改用 `{{appdir}}` 模板变量），不用 `File.write`。
+- Keep every `*_steps` block limited to Homebrew's allowed step DSL calls. `Cask/InstallSteps` can flag Ruby expressions inside the block—including interpolation such as `#{HOMEBREW_PREFIX}` inside a shell heredoc—as non-DSL code.
+- For shell scripts passed to `run`, use a quoted heredoc delimiter (for example, `<<~'EOS'`) when Ruby interpolation is not intended. Resolve paths in the shell only through variables or commands confirmed to exist in the lifecycle environment; prefer a canonical step DSL call when it expresses the operation.
+- After editing, rerun the reported cops, especially `Cask/InstallSteps`, rather than relying on `--fix` alone.
 
 ## uninstall 与 zap
 

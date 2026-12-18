@@ -4,7 +4,7 @@ cask "windinput" do
 
   url "https://github.com/huanfeng/WindInput/releases/download/v#{version}/WindInput-#{version}-macOS.pkg"
   name "WindInput"
-  desc "Chinese input method for macOS"
+  desc "Chinese input method"
   homepage "https://windinput.com/"
 
   livecheck do
@@ -17,9 +17,9 @@ cask "windinput" do
   pkg "WindInput-#{version}-macOS.pkg"
 
   postflight_steps do
-    run "/bin/bash", args: ["-c", <<~EOS]
+    run "/bin/bash", args: ["-c", <<~'EOS']
       target="$HOME/Library/Application Support/WindInput/service/清风输入法服务"
-      link="#{HOMEBREW_PREFIX}/bin/windinput"
+      link="$(brew --prefix)/bin/windinput"
       if [ -L "$link" ] && [ "$(/usr/bin/readlink "$link")" = "$target" ]; then
         exit 0
       fi
@@ -32,13 +32,14 @@ cask "windinput" do
   end
 
   uninstall_preflight_steps do
-    run "/bin/bash", args: ["-c", "exec \"$HOME/Applications/卸载清风输入法.app/Contents/Resources/do_uninstall.sh\""],
-        must_succeed: false
+    run "/bin/bash", args: [
+      "-c", "exec \"$HOME/Applications/卸载清风输入法.app/Contents/Resources/do_uninstall.sh\"",
+    ], must_succeed: false
   end
 
   uninstall_postflight_steps do
-    run "/bin/bash", args: ["-c", <<~EOS]
-      link="#{HOMEBREW_PREFIX}/bin/windinput"
+    run "/bin/bash", args: ["-c", <<~'EOS']
+      link="$(brew --prefix)/bin/windinput"
       target="$HOME/Library/Application Support/WindInput/service/清风输入法服务"
       if [ -L "$link" ] && [ "$(/usr/bin/readlink "$link")" = "$target" ]; then
         /bin/rm "$link"
