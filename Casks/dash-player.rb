@@ -1,7 +1,6 @@
 cask "dash-player" do
-
-  version "6.28.0"
-  sha256 "fd9f1bfe935eb892ca074d0fb7b638c3aba372698f94aec2ab42eb581c9ac02f"
+  version "7.1.1"
+  sha256 "97c250c2a0bcea420f3274cfaee4ddea1481e2aa6d0e849afc06224c8c69f60b"
 
   # NOTE: 某些 dash-player 没有打包对应 dmg
   url "https://github.com/solidSpoon/DashPlayer/releases/download/v#{version}/DashPlayer-#{version}-arm64.dmg"
@@ -14,8 +13,8 @@ cask "dash-player" do
     strategy :github_latest
   end
 
-  depends_on macos: :ventura
   depends_on arch: :arm64
+  depends_on macos: :ventura
 
   app "DashPlayer.app"
 end
