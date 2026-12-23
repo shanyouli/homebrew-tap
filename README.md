@@ -80,7 +80,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [petrichor](https://github.com/kushalpandya/Petrichor) 本地音乐播放器
 + [piliplus](https://github.com/bggRGjQaUbCoE/PiliPlus) 第三方 bilibili
 + [Quickrecorder](https://github.com/lihaoyun6/QuickRecorder) QuickRecorder 录屏工具
-+ [readest](https://github.com/readest/readest) Readest is a modern, feature-rich ebook reader
 + [RPCS3](https://rpcs3.net/) ps3 模拟器
 + [Runvitra](https://github.com/hjxwz123/Runvitra): 原生 macOS 任务管理器
 + [Ryujinx](https://ryujinx.org/): switch 模拟器
@@ -119,6 +118,7 @@ Thanks.
   - 它自2.16.0 版本后没有提供对应的 app 下载包
 + [SimpleLive](https://github.com/xiaoyaocz/dart_simple_live): 简简单单的看直播
   - 对应的安装包需要自己编译
++ [readest](https://github.com/readest/readest) Readest is a modern, feature-rich ebook reader, 目前官方源已经存在该包
 + [Tinycast](https://github.com/abue-ammar/tinycast) 官方已经存在，原生 macOS 启动器（Raycast 替代），内存占用低于 100 MB，仅支持 arm64
 + [vicinae](https://vicinae.com/): 官方已经存在，Raycast 的替代工具
 + [VimMotion](https://github.com/dwarvesf/VimMotionApp): 用键盘访问 macOS UI 元素，灵感来自 vim-easymotion & avy-mode
