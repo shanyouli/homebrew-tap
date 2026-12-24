@@ -72,6 +72,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [mind-map](https://github.com/wanglin2/mind-map) 思维导图
 + [mountmate](https://homielab.com/page/mountmate) 外接硬盘管理挂载管理工具
 + [MrRSS](https://github.com/WCY-dt/MrRSS) modern, cross-platform, and free AI RSS reader.
++ [msnip](https://github.com/xy-tuoren/MSni): 截图工具
 + [museeks](https://museeks.io/) music 播放器
 + [neovide-pure](https://github.com/neovide/neovide): neovim 的 GUI 工具，将 nvim 和 neovide 分离
 + [noda](https://github.com/woodti/noda): 诺达画板 (Noda) — 纯 Swift 原生 macOS 无限白板与架构画图工具
@@ -101,6 +102,7 @@ Thanks.
 + [lihaoyun6/homebrew-tap](https://github.com/lihaoyun6/homebrew-tap/tree/master)
 + [dwarvesf--homebrew-tap](https://github.com/dwarvesf/homebrew-tap)
 + [shiinayance-tap](https://github.com/shiinayane/homebrew-tap/blob/main/README.md): bilikit 脚本来自这里
++ [xy-tuoren-msnip](https://github.com/xy-tuoren/MSnip/blob/main/Casks/msnip.rb): msnip 脚本来自这里
 
 ## archive
 + [aural](https://github.com/kartik-venugopal/aural-player): 音乐播放器，开发者不再维护
