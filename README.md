@@ -74,6 +74,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [MrRSS](https://github.com/WCY-dt/MrRSS) modern, cross-platform, and free AI RSS reader.
 + [msnip](https://github.com/xy-tuoren/MSni): 截图工具
 + [museeks](https://museeks.io/) music 播放器
++ [MyPlayerGO](https://github.com/WhiteBr1ck/MyPlayerGO): 桌面视频播放器与海报墙媒体库。
 + [neovide-pure](https://github.com/neovide/neovide): neovim 的 GUI 工具，将 nvim 和 neovide 分离
 + [noda](https://github.com/woodti/noda): 诺达画板 (Noda) — 纯 Swift 原生 macOS 无限白板与架构画图工具
 + [Nomo](https://github.com/nomo-md/nomo): 原生 Markdown 编辑器，仅支持 Apple Silicon
