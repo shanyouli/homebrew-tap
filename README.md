@@ -53,6 +53,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 
 + [AirBattery](https://github.com/lihaoyun6/AirBattery): 在Mac上获取你所有设备的电量信息并显示在Dock / 状态栏 / 小组件上! 
 + [Alexandria](https://github.com/btpf/Alexandria): ebook reader tools
++ [AstraGram](https://github.com/Kindness-Net/AstraGram-Desktop): 非官方 Telegram 桌面客户端。
 + [apprhyme](https://github.com/canxin121/app_rhyme) 音乐播放器支持 酷狗，网易云音源
 + [bilibili-video-downloader](https://github.com/lanyeeee/bilibili-video-downloader) bilibili downloader 
 + [bilikit](https://github.com/shiinayane/BiliKit-Mac): 原生第三方 bilibili 扩展
