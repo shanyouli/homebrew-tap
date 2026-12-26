@@ -112,10 +112,11 @@ https://api.github.com/repos/<owner>/<repo>/releases/tags/<tag>
 支持 dmg、pkg、zip、tar.gz/tgz 与已解包的 `.app`：
 
 ```sh
-# 是否下载由用户在选择题中决定；用户也可自行在终端运行
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- Casks/winc.rb
+# 推荐：Justfile 会校验架构参数，只接受 arm64 或 x64；不要写 arm。
+just inspect winc arm64
+just inspect winc x64
 
-# 指定架构解析多架构配方
+# 仅在没有 justfile/just 命令时使用底层脚本；--arch 值同样只能是 arm64 或 x64。
 HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- Casks/winc.rb --arch x64
 
 # 离线复用缓存或任意本地安装包（dmg/pkg/zip/tar.gz/.app），可附配方做版本比对
@@ -174,19 +175,21 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/in
 
 ### 5. 离线验证
 
-先使用项目 `AGENTS.md` 指定的验证入口；没有其他约定时使用本 skill 的 `scripts/validate.rb`。
-当前项目从仓库根目录运行：
+优先使用仓库根目录 `Justfile` 中的 recipe，避免手拼脚本参数：
 
 ```sh
-# 多个文件可混合两类配方
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- Casks/nomo.rb Formula/mole.rb
+# 一个或多个配方文件/目录
+just validate Casks/nomo.rb Formula/mole.rb
+just validate Casks/ Formula/
 
-# 目录递归扫描；用于需要扩大检查范围时
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- Casks/ Formula/
+# 明确校验全仓库 Casks/ 与 Formula/（不扫描 archive/）
+just validate-all
 
-# 全仓库扫描，需要明确选择，默认不执行
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- --all
+# 修改验证脚本后的回归测试
+just validate-scripts
 ```
+
+没有安装 `just` 或仓库没有 `Justfile` 时，再回退到 `brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- ...`。
 
 - 默认必须指定文件/目录；`--all` 不能与路径混用，且锚定**脚本所在 Git 仓库**，不取调用目录。
 - 使用其他项目的 skill 副本时，要先确认脚本所属仓库；验证不同目标仓库时传其明确文件/目录，不使用 `--all`。

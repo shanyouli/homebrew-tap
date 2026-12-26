@@ -8,24 +8,7 @@
 
 ## 校验约定
 
-- **离线校验统一使用 `.agents/skills/homebrew-packaging/scripts/validate.rb`，不依赖当前仓库被注册或软链为 tap。** 脚本自动识别 `Casks/` 和 `Formula/` 下的 Ruby 文件，从内容加载并执行严格审计，再批量执行 Homebrew 样式检查。新增配方后无需生成或修改验证命令。
-  ```sh
-  # 必须指定文件，可混合 cask 与 formula，并支持多个文件
-  brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- Casks/nomo.rb Formula/mole.rb
-
-  # 校验指定目录，递归扫描并自动去重
-  brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- Casks/ Formula/
-
-  # 显式扫描整个仓库的 Casks/ 和 Formula/（不扫描 archive/）
-  brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- --all
-
-  # 查看帮助
-  brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- --help
-
-  # 修改或迁移验证脚本后执行回归测试
-  brew ruby .agents/skills/homebrew-packaging/tests/validate_test.rb
-  brew ruby .agents/skills/homebrew-packaging/tests/inspect_test.rb
-  ```
+- **离线校验统一使用 `.agents/skills/homebrew-packaging/scripts/validate.rb`，优先通过仓库根目录 `Justfile` 中的 recipe 调用；不依赖当前仓库被注册或软链为 tap。** 校验命令、Justfile 用法及 gem 缓存检查流程统一维护在 `.agents/skills/homebrew-packaging/SKILL.md` 的「离线验证」一节；没有 `just` 或 Justfile 时才直接调用验证脚本。
 - 默认必须指定一个或多个文件/目录，无参数时报错；只有 `--all` 才扫描全仓库，且不能与路径混用。路径参数相对于当前工作目录解析；`--all` 从脚本目录向上定位所属 Git 仓库，不依赖调用目录，无法定位时须显式指定路径。退出码：`0` 全部通过、`1` 审计或样式失败、`2` 参数或环境错误。单个配方失败不会跳过其余文件；脚本不自动修复配方或安装校验依赖，依赖缺失须报告阻塞，不得自行联网安装。
 - 修改或新增 cask/formula 后，提交前须用本脚本校验相关文件并通过。
 
