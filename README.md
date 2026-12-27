@@ -83,6 +83,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [petrichor](https://github.com/kushalpandya/Petrichor) 本地音乐播放器
 + [piliplus](https://github.com/bggRGjQaUbCoE/PiliPlus) 第三方 bilibili
 + [Quickrecorder](https://github.com/lihaoyun6/QuickRecorder) QuickRecorder 录屏工具
++ [Rayburst](https://github.com/AnInsomniacy/rayburst): 开源下载管理器，支持 HTTP、BitTorrent、HLS 与 DASH
 + [RPCS3](https://rpcs3.net/) ps3 模拟器
 + [Runvitra](https://github.com/hjxwz123/Runvitra): 原生 macOS 任务管理器
 + [Ryujinx](https://ryujinx.org/): switch 模拟器
