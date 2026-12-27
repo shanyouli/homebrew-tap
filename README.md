@@ -91,6 +91,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [spotube](https://github.com/KRTirtho/spotube): 使用 youtube 作为后端源的音乐播放器
 + [stillcolor](https://github.com/aiaf/Stillcolor) 外置显示屏闪烁，修复工具
 + [tmexclude](https://github.com/PhotonQuantum/tmexclude): macos 官方备份工具过滤设置
++ [Tangentry](https://github.com/mu-zi-lee/Tangentry): 本地优先的多平台内容阅读与笔记工具（仅支持 Apple Silicon）
 + [uPic](https://github.com/gee1k/uPic): 图床管理工具，最新版需要自己编译
 + [warden](https://github.com/SidhuK/WardenApp)
 + [WindInput](https://github.com/huanfeng/WindInput): macOS 输入法
