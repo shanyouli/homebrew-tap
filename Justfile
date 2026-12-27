@@ -39,3 +39,39 @@ inspect token arch:
         exit 2
     fi
     exec env HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- "$cask" --arch "$arch"
+
+
+# 检查已有缓存文件，不重复下载
+inspect-file path token="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="$1"
+    token="${2:-}"
+    cask_args=()
+    if [[ -n "$token" ]]; then
+        cask="Casks/$token.rb"
+        if [[ ! -f "$cask" ]]; then
+            echo "找不到 cask：$cask" >&2
+            exit 2
+        fi
+        cask_args=(--cask "$cask")
+    fi
+    exec env HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- \
+        --file "$file" "${cask_args[@]}"
+
+
+
+# 对已缓存安装包进行用户授权后的运行时验证。
+inspect-run path token:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cask="Casks/$2.rb"
+    if [[ ! -f "$cask" ]]; then
+        echo "找不到 cask：$cask" >&2
+        exit 2
+    fi
+    exec env HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- \
+        --file "$1" --cask "$cask" --run --yes
+# 检查 skill 自带脚本的样式。
+style-scripts:
+    HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/validate.rb .agents/skills/homebrew-packaging/tests/validate_test.rb .agents/skills/homebrew-packaging/scripts/inspect.rb .agents/skills/homebrew-packaging/tests/inspect_test.rb

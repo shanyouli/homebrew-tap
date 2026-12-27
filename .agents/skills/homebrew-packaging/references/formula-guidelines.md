@@ -52,18 +52,6 @@
 - `url "https://github.com/<owner>/<repo>"` + `strategy :github_latest`；
   需要自定义提取时写 `regex`（可先注释保留草稿，见 mole 先例）。
 
-## 验证
+## 骨架示例
 
-- 与 cask 相同：validate.rb 内容审计 + 样式检查（SKILL.md 第 5 步）；
-  排错按根因归类，一个缺陷可能连带多条报错。
-
-## 最小配方模板
-
-新 formula 从最小配方模板创建（模板相对本 skill 目录）：复制 `references/formula-template.rb` 到
-仓库根 `Formula/<token>.rb`，类名 = 文件名首字母大写，按证据填充占位符并删除未用注释行，
-再跑 SKILL.md 第 5 步验证。
-
-模板只含最小可加载结构；`libexec` + `inreplace`、release asset URL、`man`/`pkgshare`、`head`
-等扩展写法，参照填充后的真实成品：仓库根 `Formula/mole.rb`（完整骨架例）、`Formula/yabai.rb`（asset URL + man/pkgshare 例）。
-
-提交前用 `grep '<' Formula/<token>.rb` 确认占位符已全部替换（类名 `Token` 也要改）。
+`Formula/mole.rb` 展示完整 formula 结构；`Formula/yabai.rb` 展示 release asset URL、man 和 pkgshare 用法。配方创建及验证步骤统一遵循主流程 [`SKILL.md`](../SKILL.md)，此处只作写法参照。

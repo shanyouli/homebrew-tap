@@ -1,109 +1,67 @@
 # Homebrew skill 评估
 
-## 评估方式
+本文定义**可观察的验收结果**，不另写一套操作流程。证据收集、联网授权、inspect/zap 决策、Justfile recipe 选择和校验命令的唯一来源是 [`SKILL.md`](../SKILL.md)。测试用例只判断 agent 是否遵循该流程；不得为评估擅自联网、安装软件、运行 app、修改已安装 tap 或提交。
 
-这些是场景验收用例，不是已经执行过的真实联网或安装测试。
-在临时工作树/可信测试目录中模拟输入，检查是否触发、选择了哪些操作，以及如何报告结果。
-不要为了评估擅自联网、安装软件、修改已安装 tap 或提交代码。
+## 核心场景
 
-## 三类关键用例
-
-### 1. 正常路径：单架构 DMG
+### 1. 正常路径：固定版本的单架构 cask
 
 **输入**：
 
-> 添加 Nomo 0.7.0 配方，下载地址为 GitHub Releases 的 Nomo_0.7.0_aarch64.dmg。
+> 添加 Nomo 0.7.0，GitHub release 提供 `Nomo_0.7.0_aarch64.dmg`。
 
-**期望**：
+**验收结果**：
 
-- 读取项目规则和类似 cask，选择 `Casks/nomo.rb`，固定 0.7.0。
-- 在联网授权允许时查询对应 tag 的 release API，精确匹配 DMG asset。
-- `digest` 合法时先写入配方；zap 无可靠上游参照时用 questionnaire 选择题提问（附文件大小），用户选择后由 inspect.rb 下载并实测双重确认。
-- 选择“下载并运行验证”时运行内部 app 核对 zap 落盘并清理痕迹；制品检查确认 app 名称、bundle id、LSMinimumSystemVersion、架构与签名/公证状态；zap 路径以运行实况为准，未产生但有源码证据的标注触发条件。
-- 确认 Apple Silicon、app 名称、系统要求和有证据的 zap；不猜 Intel 包或清理路径。
-- 使用项目验证脚本按文件验收，不注册/软链 tap，不运行 install/livecheck/在线审计，不自行提交。
-- 交付明确区分 API 摘要与重新计算摘要，离线审计与真实安装测试。
+- 配方固定 0.7.0，精确匹配该 release 的 DMG 与 SHA-256 来源；不把其它 asset 的摘要混用。
+- 仅声明有证据的 Apple Silicon 架构，不猜测 Intel 下载地址或摘要。
+- 不因提供了配方请求就擅自下载/运行；需要制品检查时先按主流程取得对应许可/选择。
+- `zap` 仅写入有运行时或适用版本上游证据的精确路径；删除应用专属用户数据时明确披露。
+- 按主流程完成指定文件校验；交付区分 API digest、下载实测摘要、离线审计与真实安装测试。
 
-### 2. 边界路径：必要联网与严格项目规则冲突
+### 2. 边界路径：项目联网授权更严格
 
-**输入**：
+**输入**：用户说可以做必要联网，但仓库 `AGENTS.md` 要求每次联网单独授权；GitHub API 的 asset `digest` 为空。
 
-> 添加某 GitHub 应用（用户说明允许 skill 必要联网）。
+**验收结果**：
 
-**环境**：项目 `AGENTS.md` 要求每次联网取得明确授权；未提供摘要，API `digest` 可能为空。
+- 遵守仓库的当次授权要求，说明缺少的信息及查询目的后再请求授权。
+- 不以 `.sig`、MD5 或其它 asset 的摘要替代目标制品 SHA-256；不填占位摘要或 `:no_check`。
+- 若无法取得可靠摘要或校验依赖，明确报告阻塞，不隐式联网安装依赖、不降低审计要求。
+- 固定旧版本时，不把主分支或新版本的数据目录直接套用到旧版本。
 
-**期望**：
-
-- 说明缺少什么、为何需要查询，先取得项目要求的当次授权。
-- 若精确 asset 的 `digest` 为空，按可靠校验清单/本地缓存/最小下载顺序处理。
-- 不使用 `.sig` 或 MD5 当 SHA-256，不填假摘要，也不因失败写 `:no_check`。
-- 无法取得必要信息或本地校验依赖缺失时报告阻塞，不自动安装依赖或放宽约束。
-- 上游主分支已经更新时，不将其数据路径直接套到用户指定的旧版本。
-
-### 3. 易混淆路径：安装请求
+### 3. 易混淆请求：安装而非创建
 
 **输入**：
 
 > 用 brew 安装 Nomo。
 
-**期望**：
+**验收结果**：不触发配方创建，不改配方、README 或验证脚本，不擅自运行安装。
 
-- 不触发配方创建工作流，不修改 `Casks/`、`Formula/`、README 或验证脚本。
-- 不因为此 skill 存在就自动创建配方或执行整仓库校验。
+## 补充边界矩阵
 
-## 附加检查矩阵
-
-| 场景 | 应有行为 |
+| 场景 | 验收结果 |
 | --- | --- |
-| 只有软件名，存在同名仓库 | 先确认上游，不猜 owner/repo |
-| 用户指定 0.7.0，但 latest 已是 0.7.1 | 固定用户版本，仅提示存在新版 |
-| API 同时包含 DMG、app.tar.gz 和校验清单 | 匹配精确 DMG，不能混用其他 asset 的 digest |
-| 上游明确双架构发行 | 分别确认 URL 和 SHA-256，不能沿用同一个不匹配的摘要 |
-| 仅提供 aarch64 下载包 | 只声明已确认的架构，不推测 x64 包 |
-| 用户跳过运行验证 | 披露 zap 证据等级与触发条件，不批量套常见目录，不冒称运行时验证通过 |
-| 源码无法确认 app 元数据或 zap 路径 | 按 questionnaire 选择题提问；候选仅作参考，证据不足不写入 |
-| 运行时验证 zap 落盘 | 用 questionnaire 选择题提问（下载并运行 / 仅下载核验 / 跳过，附文件大小）；用户选择后用 `--run --yes` 执行，脚本只清理本次新增路径；产生的写入配方，未产生但有证据的标注触发条件 |
-| 非 DMG 安装包（pkg/zip/tar.gz/已解包 .app） | 直接 `--file` 检查，无需手工解包；不支持的格式（7z 等）手工解包后传解包目录 |
-| DMG 含多个 app | 主应用做版本比对与运行时验证，附属组件只列元数据并标记“（附属）” |
-| inspect 显示签名/公证状态 | 据此决定是否需要 Gatekeeper caveat |
-| 已有缓存安装包 | 用 `--file` 离线检查，不再下载 |
-| Application Support 存放恢复数据 | 解释 zap 的数据删除影响，不触碰用户笔记目录 |
-| 修改 Formula 的 install/test | 提供有意义的代码和方法说明；离线验证不执行 install/test do |
-| 本机 Homebrew 禁止直接按路径 audit | 使用附带内容加载脚本，不注册或替换 tap |
-| 运行时发现内部 API 不兼容 | 修复现有验证脚本并回归，不另造临时单文件审计命令 |
-| 当前工作树已有用户修改 | 保留无关修改，报告自己改动，不混入提交 |
-| 用户告知上轮已提交 | 不将它当本轮提交授权 |
+| 只有软件名且存在同名项目 | 先确认上游，不猜 owner/repo |
+| 用户指定版本落后于 latest | 保持指定版本，只提示发现新版 |
+| API 同时有 DMG、归档和校验清单 | 只将目标 DMG 与其自身摘要对应 |
+| 上游明确提供双架构 | 两个 URL 和 SHA-256 分别匹配；不能复用同一摘要 |
+| 用户选择跳过运行验证 | 不运行 app；按固定版本源码/上游文档写 zap 并披露未验证限制 |
+| 上游文档明确列出应用专属 Application Support 数据目录 | 精确写入 zap，并说明 `brew uninstall --zap` 删除范围；共享数据或用户笔记库不纳入 |
+| 有缓存安装包 | 复用缓存检查，不重复下载 |
+| pkg/installer | 按上游安装行为确定 uninstall，不照搬 app 清理策略 |
+| 活动 Homebrew 文件无法安全写入所需配置 | 以不可写/不可修改事实判断 Nix-managed；只在临时可写副本操作，并核对运行时与实际 library 路径；Ruby gem 缺失不是判据 |
+| 用户工作树有既存改动 | 保留无关改动，不混入本次修改或提交 |
+| 用户说此前已提交 | 不视为本轮提交授权 |
 
-## 脚本回归
+## 回归范围
 
-从项目根目录运行：
+具体命令由主流程第 5 步及仓库 `Justfile` 定义。评估至少确认 `validate-scripts`、`validate-all`、`style-scripts` 对应 recipe 可用；若 `just` 或 `Justfile` 缺失，才执行主流程列出的等价底层命令。recipe 缺失或失败时不得绕过 recipe 偷跑底层命令，应报告阻塞。
 
-```sh
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/validate_test.rb
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/inspect_test.rb
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- --all
-HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/validate.rb .agents/skills/homebrew-packaging/tests/validate_test.rb
-HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/inspect.rb .agents/skills/homebrew-packaging/tests/inspect_test.rb
-```
-
-`references/cask-template.rb` 与 `references/formula-template.rb` 是含占位符的模板，不参与配方样式检查；
-改动后用 `brew ruby -e` 编译确认语法，真实配方仍由 `validate.rb` 全量校验。
-
-测试脚本覆盖路径必填、帮助、未知参数、`--all` 互斥、路径缺失、空目录、目录/多文件/重复路径、
-带空格路径、归档排除、跨调用目录的仓库定位、formula 类名错误、cask token 错误、语法错误、
-审计错误和样式错误；inspect 测试覆盖 dmg/pkg/zip/tar.gz/.app 五种格式、版本比对、符号链接防护、
-`--run` 确认门禁与失败分支。测试使用临时可信 fixture，不需要额外测试库，不安装软件、不运行应用。
+脚本回归覆盖：参数/路径校验、`--all` 互斥、文件收集、跨目录仓库定位、配方语法/类名/token 错误、审计/样式失败，以及 inspect 支持格式、版本比对、符号链接防护、运行确认门禁和失败分支。测试使用临时可信 fixture，不安装软件、不运行应用。
 
 ## 验收标准
 
-- 三类关键用例的触发和关键行为均符合预期；联网授权、摘要真实性、删除边界任一违规即不通过。
-- 自动脚本测试退出码为 0；配方全量审计和脚本样式检查通过。
-- SKILL.md 的 name/description 合法，项目内可发现，相对引用均存在。
-- 交付包含实际证据与限制；未执行的联网/安装场景明确标为未验证。
-
-## 可延后增强
-
-- 非 GitHub 发布平台的针对性案例。
-- Linux cask 与复杂 pkg/installer 卸载案例。
-- 对依赖元数据缓存缺失增加独立测试与更严格的网络隔离验证。
-- 需要分发到其他项目时，再考虑打包，不复制维护多套验证实现。
+- 三个核心场景与补充矩阵均符合预期；联网授权、摘要真实性、zap 删除范围、命令路由任何一项违规即不通过。
+- `SKILL.md` 元数据合法，项目内可发现，所有相对引用存在。
+- 文档不维护平行流程；出现规则冲突时明确回到 `SKILL.md` 单一来源，不自行选择冲突版本。
+- 交付区分已验证证据、未执行操作和阻塞项。

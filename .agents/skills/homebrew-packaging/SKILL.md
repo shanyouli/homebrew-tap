@@ -34,12 +34,10 @@ compatibility: 校验需要本机已安装 Homebrew 及其 Ruby 审计和样式�
 2. 不修改已安装 tap 的副本，不为文件级校验创建、替换或软链 tap，不混入用户已有改动。
 3. 不编造 SHA-256、Intel 下载 URL、bundle identifier、最低系统要求或清理路径。
 4. 不通过 `sha256 :no_check`、占位摘要、弱化系统要求或跳过审计掩盖缺失信息。
-5. Before validation, inspect the active Homebrew Ruby ABI and verify that RuboCop and all Bundler-resolved direct and transitive dependencies have compatible cached gemspecs and usable extensions. A cached RuboCop directory alone is insufficient. If versions are missing, mismatched, or resolving them could query RubyGems, stop before running the validator/style command; report the exact blocker and ask permission before installing or making any network request. Never let Bundler resolve or download dependencies implicitly.
-6. 下载完整安装包一律经 `scripts/inspect.rb`（落入 Homebrew 缓存 `~/Library/Caches/Homebrew/downloads/`，
-   安装时命中缓存不重复下载）；禁止用 `curl`/`wget` 下载完整制品到临时目录。
-   用 `curl` 只读查询元信息（API、响应头、文件大小等）不算下载制品，仍按联网授权约定执行。
-7. 仅加载可信本地 Ruby 配方，内容加载不是安全沙箱；不静默执行下载包内的程序、安装器或发布脚本——
-   是否下载并运行内部 app 做验证由用户决定，确认后按第 3 步流程执行（临时目录、移除隔离、验证后清理痕迹）。
+5. 验证必须遵循第 5 步的依赖预检与网络授权边界；未确认完整依赖前不得运行 validator/style。
+6. 完整安装包只能经 `scripts/inspect.rb` 下载到 Homebrew 缓存；不得用 `curl`/`wget` 下载完整制品到临时目录。元数据查询仍按联网授权规则执行。
+7. 仅加载可信本地 Ruby 配方；内容加载不是安全沙箱。不静默执行下载包内程序、安装器或发布脚本；
+   是否运行内部 app 做验证由用户决定，确认后按第 3 步流程执行并清理验证痕迹。
 8. 不把离线审计通过说成真实安装、签名、公证或跨平台验证通过。
 9. 只有用户当轮明确要求提交，才使用提交工具；用户告知上次已提交不构成本轮授权。
 
@@ -61,14 +59,6 @@ compatibility: 校验需要本机已安装 Homebrew 及其 Ruby 审计和样式�
 优先官方 API 和源码，不用搜索摘要代替安装元数据。需搜索时用英文定向查询，读取找到的官方原文。
 工具只能提供解释性摘要、访问失败或证据冲突时，先说明不确定性，不把推测填入配方。
 
-> **下载完整制品唯一通道是 `scripts/inspect.rb`，禁止 `curl`/`wget` 下载完整安装包到临时目录。**
-> inspect.rb 经 Homebrew Download API 下载并落到 `~/Library/Caches/Homebrew/downloads/`，
-> 之后 `brew install --cask <token>` 命中同一缓存、不再重复下载；`curl` 下载到临时目录对 brew 不可见，
-> 安装时仍会重新下载。inspect.rb 同时完成 SHA-256 实测与 app 名称 / bundle id / 最低系统版本 / 架构 /
-> 签名公证核对。
-> 用 `curl`/`wget` 只读查询元信息（发布 API、HTTP headers、`Content-Length`、重定向目标、发布页内容等）
-> 不在此限，仍须遵守联网授权约定；下载完整文件（为算 SHA-256 或解包检查）必须走 inspect.rb。
-> 仅当格式非 inspect 支持（如 7z、rar）或用户明确要求其他方式时才例外，并说明理由。
 
 ## 标准流程
 
@@ -100,133 +90,92 @@ https://api.github.com/repos/<owner>/<repo>/releases/tags/<tag>
 
 ### 3. 核对安装与卸载元数据
 
-证据优先级：
+按证据强度判断：精确版本的制品检查（若用户选择运行验证则包含运行实况）优先；其次是固定 tag 的上游源码/打包配置与适用版本的上游 cask；最后才是本机安装痕迹。主分支资料只能补充，不可代替目标 tag 证据。
 
-1. 制品检查及其运行时验证（用户决定后下载到缓存并运行）
-2. 固定 tag 的上游源码/打包配置与上游维护的 cask（均须对照适用版本）
-3. 本机安装痕迹
-
-制品检查天然对应精确版本，不受主分支演进影响；源码检索只作补充或回退，且须对照固定 tag。
-
-需要联网确认制品信息时，用 skill 的 `scripts/inspect.rb` 检查草稿配方（下载到 Homebrew 缓存，不安装）。
-支持 dmg、pkg、zip、tar.gz/tgz 与已解包的 `.app`：
+当本地证据不足且需检查制品时，先按联网策略说明目的并取得必要授权。使用 `scripts/inspect.rb`；完整下载落入 Homebrew 缓存，不安装。支持 dmg、pkg、zip、tar.gz/tgz 与已解包的 `.app`：
 
 ```sh
-# 推荐：Justfile 会校验架构参数，只接受 arm64 或 x64；不要写 arm。
+# 默认优先用仓库 Justfile 中的 recipe
 just inspect winc arm64
 just inspect winc x64
 
-# 仅在没有 justfile/just 命令时使用底层脚本；--arch 值同样只能是 arm64 或 x64。
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- Casks/winc.rb --arch x64
+# 检查已有缓存文件（token 可选，用于配方版本比对）
+just inspect-file ~/Library/Caches/Homebrew/downloads/<已缓存的安装包> [token]
 
-# 离线复用缓存或任意本地安装包（dmg/pkg/zip/tar.gz/.app），可附配方做版本比对
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- \
-  --file ~/Library/Caches/Homebrew/downloads/<已缓存的.dmg> --cask Casks/<token>.rb
-
-# 运行时验证 zap：自动启动→核对落盘→退出→复扫→只清理本次新增路径
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- \
-  --file <安装包> --run --yes
+# 仅在用户明确选择运行验证后执行；不安装应用
+just inspect-run <已缓存的安装包> <token>
 ```
 
-输出包括：实际 app 名称、CFBundleIdentifier、LSMinimumSystemVersion、Mach-O 架构、签名与公证状态、
-配方版本与制品版本的一致性，以及按 bundle id 生成的 zap 候选。
 
-- `app`/binary 名称以制品为准，不凭 DMG 文件名猜（如 Winc 的 DMG 叫 `Winc-*.dmg`，包内是 `winc.app`）。
-- `LSMinimumSystemVersion` 记入交付说明；本仓库 `Homebrew/OSDependsOn` cop 判定 cask 中的最低 macOS 版本冗余，配方统一写 `depends_on :macos`。
-- 签名与公证状态来自 inspect 的 codesign 检查，据此决定是否需要 Gatekeeper caveat。
-- **何时提问**：离线证据不足以确认元数据，或 zap 无可靠上游参照；上游 cask 已有适用版本的 zap 时不问，直接复用。
-  需要下载 DMG 时，用 questionnaire 工具提出单选题（问题中附文件大小与目的），选项：
-  ① 下载并运行验证（推荐）——下载到缓存 + `--run --yes` 运行内部 app 核对 zap 落盘；
-  ② 仅下载核验——只做元数据与 SHA-256 核验，不运行；
-  ③ 跳过——不下载，zap 按源码/框架证据写入并标注触发条件。
-  用户在对话中明确要求下载核验时不再重复提问。
-- `zap` 以运行时验证为准：用 `--run --yes` 执行（脚本自行拷贝临时目录、移除 quarantine、运行应用、
-  正常退出后复扫，并**只删除本次运行新增的路径**，运行前已存在的数据一律保留）。手工替代步骤：
-  拷贝 app 到临时目录 → 移除隔离标记 → 运行 → 核对 `~/Library` 落盘 → 正常退出后复查 → 清理本次新增路径。
-- 对照运行实况调整配方 zap：运行产生且可安全清理的路径写入配方；未产生但有源码/框架证据的项标注
-  触发条件保留（如开机自启的 LaunchAgents 需在应用内开启才写入）；既未产生又无证据的路径不写入。
-  inspect 候选只是起点，候选与实际落盘冲突时以实际为准（Winc 的候选按 bundle id，实际写入产品名目录）。
-  不因为 bundle id 看起来合理就补齐所有常见目录；不使用宽泛通配符，不删除用户文档、Markdown 笔记或共享数据。
-- 配置目录包含未保存内容/恢复数据时，说明 `zap` 会删除哪些数据。无法确认路径时报告缺项，不捏造，也不冒称 `zap :not_required`。
-- pkg/installer 的卸载应依据上游安装行为确认，不能直接照搬 app 的卸载策略。
-- `zap` 以运行时验证为准（经选择题由用户决定，不安装）：用户选择“下载并运行验证”后，把内部 app 拷贝到临时目录并移除
-  quarantine 标记（等价于 caveats 中“右键打开”的手动放行）后运行，核对 `~/Library` 实际落盘；正常退出后
-  再核对一次（Saved Application State 仅在正常退出时可能写入）。验证后逐项清理运行痕迹并复核无残留。
-- 对照运行实况调整配方 zap：运行产生且可安全清理的路径写入配方；未产生但有源码/框架证据的项标注
-  触发条件保留（如开机自启的 LaunchAgents 需在应用内开启才写入）；既未产生又无证据的路径不写入。
-  inspect 候选只是起点，候选与实际落盘冲突时以实际为准（Winc 的候选按 bundle id，实际写入产品名目录）。
-  不因为 bundle id 看起来合理就补齐所有常见目录；不使用宽泛通配符，不删除用户文档、Markdown 笔记或共享数据。
-- 配置目录包含未保存内容/恢复数据时，说明 `zap` 会删除哪些数据。无法确认路径时报告缺项，不捏造，也不冒称 `zap :not_required`。
-- pkg/installer 的卸载应依据上游安装行为确认，不能直接照搬 app 的卸载策略；inspect 仅支持 DMG，其他格式人工解包。
+仅当 `just` 命令或仓库根目录 `Justfile` 不存在时，才使用底层等价命令：
 
-### 4. 编写最小配方
+```sh
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- Casks/<token>.rb --arch arm64
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- --file <path> [--cask Casks/<token>.rb]
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/inspect.rb -- --file <path> --cask Casks/<token>.rb --run --yes
+```
 
-**从模板创建**：cask 复制 `references/cask-template.rb`，formula 复制 `references/formula-template.rb`
-（均相对本 skill 目录）到 `Casks/<token>.rb` / `Formula/<token>.rb`，按证据填充占位符并删除未用注释行。
+若 `just` 或 `Justfile` 缺失，才使用上列等价底层命令；若两者都存在但 recipe 缺失，报告配置阻塞。recipe 执行返回失败时按其实际报错排查，不以直接运行底层命令重试。
 
-核心纪律：token 与文件名一致；填写版本、准确摘要、可插值 URL、name、desc、homepage；
-`livecheck` 按真实 tag/发布策略编写（默认只校验声明，不联网执行）；按证据添加 artifact/uninstall/zap
-或 install/test do；两类配方均按项目约定更新 README，避免无关改动；网络失败或关键元数据缺失时保留阻塞状态。
+inspect 输出 app 名称、bundle ID、最低系统版本、架构、签名/公证状态、版本匹配和 zap 候选。名称以制品为准；最低系统版本记入交付说明，本仓库配方只写 `depends_on :macos`；签名证据用于决定是否写 Gatekeeper caveat。候选路径不是配方证据，不能仅凭 bundle ID 猜测清理项。
 
-详细编写规范以引用文档为准，编写前通读对应文件：
-[cask 编写准则](references/cask-guidelines.md)、[formula 编写准则](references/formula-guidelines.md)
-（含模板用法与填充后的成品参照）。排查校验失败时按根因归类：一个缺陷可能连带多条报错，
-不要按报错条数判断问题数量。
+**下载决策：**上游 cask 已提供适用版本的可靠 zap 时直接复用，不必为此单独下载。否则需下载 DMG 才能补齐元数据或验证时，使用 questionnaire 单选（附文件大小和目的）：① 下载并运行验证（推荐）；② 仅下载核验；③ 跳过，改用固定版本源码/上游文档证据并披露限制。用户已明确要求核验时不重复提问。运行未签名/未公证应用前说明风险；`--run --yes` 只删除本次运行新增的痕迹。
+
+**zap 决策：**将运行时新建且属于应用自身的数据路径纳入 zap；未运行时，仅纳入固定版本上游文档/源码明确记载的应用专属路径，并在 caveats 说明 `brew uninstall --zap` 删除范围。对未产生但有证据的路径标明触发条件；共享数据、用户文档/笔记库或归属不清路径排除并说明原因。既无运行时也无上游证据的候选不写入。具体 stanza 与数组格式遵循 [cask 编写准则](references/cask-guidelines.md)。
+
+pkg/installer 的卸载必须依据上游安装行为确认，不能照搬 app 的卸载策略。inspect 支持 pkg；其他支持格式按上方清单，未支持格式（如 7z、rar）可人工解包后用 `--file` 复核，不得下载完整制品到临时目录。
+
+### 4. 编写配方并更新 README
+
+从 `references/cask-template.rb` 或 `references/formula-template.rb` 复制到 `Casks/<token>.rb` / `Formula/<token>.rb`，替换全部占位符并移除未用注释。按前面确认的版本、精确资产 URL 与摘要填充必需字段；只声明有证据的架构与 artifact，并按证据添加 livecheck、uninstall、zap、caveats 或 formula 的 install/test do。按项目约定只更新对应 README 条目，不混入无关改动。
+
+cask stanza 顺序、弃用 API 和具体写法遵循 [cask 编写准则](references/cask-guidelines.md)；formula 遵循 [formula 编写准则](references/formula-guidelines.md)。网络失败或关键元数据缺失时保留阻塞状态，不以猜测补齐。排查校验失败按根因处理，不按报错条数推断缺陷数。
 
 ### 5. 离线验证
 
-优先使用仓库根目录 `Justfile` 中的 recipe，避免手拼脚本参数：
+先确认 `command -v just` 成功且仓库根目录有 `Justfile`；满足时始终使用对应的 `just` recipe。若 recipe 缺失，报告配置阻塞；recipe 返回失败时按实际报错排查，不改走底层命令。只有 `just` 命令或仓库 `Justfile` 不存在时，才使用对应底层命令。
 
 ```sh
-# 一个或多个配方文件/目录
+# 有 Justfile 时优先
 just validate Casks/nomo.rb Formula/mole.rb
-just validate Casks/ Formula/
-
-# 明确校验全仓库 Casks/ 与 Formula/（不扫描 archive/）
 just validate-all
-
-# 修改验证脚本后的回归测试
 just validate-scripts
+just style-scripts
+
+# 仅 just 或 Justfile 不存在时使用以下等价命令
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- Casks/nomo.rb Formula/mole.rb
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- --all
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/validate_test.rb
+HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/inspect_test.rb
+HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/validate.rb .agents/skills/homebrew-packaging/tests/validate_test.rb .agents/skills/homebrew-packaging/scripts/inspect.rb .agents/skills/homebrew-packaging/tests/inspect_test.rb
 ```
 
-没有安装 `just` 或仓库没有 `Justfile` 时，再回退到 `brew ruby .agents/skills/homebrew-packaging/scripts/validate.rb -- ...`。
+配方路径/目录校验、全量配方校验、脚本测试和脚本样式分别使用对应 recipe；不要用底层命令绕过现存 recipe。
+
 
 - 默认必须指定文件/目录；`--all` 不能与路径混用，且锚定**脚本所在 Git 仓库**，不取调用目录。
-- 使用其他项目的 skill 副本时，要先确认脚本所属仓库；验证不同目标仓库时传其明确文件/目录，不使用 `--all`。
+- 使用其他项目的 skill 副本时，先确认脚本所属仓库；验证不同目标仓库时传明确文件/目录，不使用 `--all`。
 - 退出码：`0` 全部通过，`1` 审计/样式失败，`2` 参数或环境错误。逐项修复并重跑相关文件。
 - 脚本按内容加载 cask/formula，执行严格审计后批量检查样式；不注册 tap，也不自行安装依赖。发现缺库时按下述缓存优先流程处理，再重跑同一验证命令。
-- 不重新生成 `brew ruby -e` 审计命令，不复制出第二套验证实现。Homebrew 内部 API 变化时修复附带脚本并运行测试。
-- **Ruby gem cache first:** use the exact Homebrew Ruby executable for every inspection and install. Determine its ABI with `brew ruby -e 'print RbConfig::CONFIG["ruby_version"]'`; inspect `Gem.path`, `$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>`, and `Gem.user_dir`. Read the active Homebrew `Gemfile.lock` and compare the current-platform locked versions against cached gemspecs; verify native extensions load under that Ruby as well. A cached gem directory with the wrong locked version, or an extension built for a different Ruby/Nix store path, is not reusable. Do not run Bundler or the validator while any required direct/transitive gem is missing, incompatible, or might trigger implicit resolution. Reuse the compatible Homebrew cache first; if a required gem is genuinely absent, ask the user before network access. After authorization, install only the missing locked gems with the same Homebrew Ruby and `--install-dir "$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>" --ignore-dependencies`; add each locked transitive dependency explicitly, and use the correct Darwin platform for platform-specific gems. Recheck the full lock set and native extensions before validation. Never redownload a compatible gem already in the reusable cache.
-- **Nix-managed Homebrew:** Identify a Nix-managed installation by whether the active Homebrew files are immutable/unwritable for adding the required local configuration—not by a missing Ruby gem, a `require "rubocop"` failure, or a `/nix/store` string alone. Before classifying, check whether the active Homebrew library/bootstrap files can be safely edited for the temporary validation setup; never probe by writing to `/nix/store`. If Homebrew files cannot accept the required local changes, use the temporary-copy fallback below. Capture `brew ruby -e 'print Gem.ruby'` and verify that exact executable path before invoking it; do not silently substitute another Ruby. The temporary-copy method is conditional on a usable runtime and a wrapper that actually points Homebrew's `HOMEBREW_LIBRARY_PATH` at the writable copy. Preserve Nix-injected `HOMEBREW_BREW_FILE`, `HOMEBREW_RUBY_PATH`, and related variables unless their roles are understood; setting `HOMEBREW_LIBRARY` alone may be overwritten by the wrapper. After `cp -aL`, change only the temporary copy and verify the reported library path and `Gem.path` before loading gems or running validation. If the runtime path is missing, the library path still resolves to an immutable location, or the wrapper cannot be redirected safely, stop and report validation as blocked; do not edit immutable files, guess a replacement runtime, or retry dependency installation. When the preconditions do hold, change the copy's `RUBY_BUNDLE_VENDOR_DIRECTORY` to `$HOMEBREW_CACHE/vendor-bundle/ruby` and link the copied vendor bundle to the verified compatible cache. Verify exact lockfile dependencies and native extensions before running the validator against explicit tap paths. Establish temporary style configuration only inside the copy. If these conditions cannot be met offline, report the blocker instead of treating partial checks as a pass.
-
-- An offline flag is not network isolation. Dependency resolution may access remote metadata even when the requested audit is offline. Do not start validation until the complete compatible dependency set is verified locally; if that cannot be proven, stop before the command and request authorization rather than allowing an implicit fetch. Report unavailable Homebrew or validation dependencies as unverified.
-- tap 级审计和跨 OS × 架构模拟不在脚本范围内，也不作为本仓库验收手段；用户明确要求扩大检查时，先说明局限与联网代价再执行。
-- 本节的命令示例、退出码与 `--all` 规则与项目 `AGENTS.md` 的校验约定同源：修改任一处需同步另一处，避免两处漂移。
+- 不重新生成审计命令，不复制出第二套验证实现。Homebrew 内部 API 变化时修复附带脚本并运行测试。
+- **Ruby gem cache first:** use the exact Homebrew Ruby executable for every inspection and install. Determine its ABI with `brew ruby -e 'print RbConfig::CONFIG["ruby_version"]'`; inspect `Gem.path`, `$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>`, and `Gem.user_dir`. Read the active Homebrew `Gemfile.lock` and compare current-platform locked versions against cached gemspecs; verify native extensions load under that Ruby. A cached gem directory with the wrong locked version or an extension built for another Ruby is not reusable. Do not run Bundler or the validator while any required dependency is missing/incompatible or may trigger implicit resolution. Reuse compatible cached gems first; if a required gem is genuinely absent, ask before network access. After authorization, install only missing locked gems with the same Homebrew Ruby and `--install-dir "$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>" --ignore-dependencies`, explicitly including locked transitive dependencies and the correct Darwin platform where needed. Recheck the complete lock set and extensions before validation.
+- **Nix-managed Homebrew:** identify it by whether active Homebrew files cannot safely accept the required local configuration—not by a missing gem or `require "rubocop"` failure. Never probe by writing to immutable files. If files cannot be changed, use a writable `cp -aL` temporary copy and change only that copy. First capture `brew ruby -e 'print Gem.ruby'` and verify that exact executable runs; verify the copy actually controls `HOMEBREW_LIBRARY_PATH` and `Gem.path` before continuing. Preserve Nix-injected variables unless their roles are understood; setting `HOMEBREW_LIBRARY` alone may be overwritten. If the runtime or wrapper cannot be redirected safely, stop and report the blocker; never edit `/nix/store` or guess another Ruby. Once paths are verified, redirect the copied `RUBY_BUNDLE_VENDOR_DIRECTORY` to the reusable Homebrew cache and establish any temporary style config inside the copy only. Then verify all locked dependencies/extensions and run the validator against explicit tap paths.
+- Offline flags do not prevent dependency resolution from querying remote metadata. If the full compatible dependency set cannot be proven local, stop before validation and request authorization rather than allowing implicit network access.
+- tap 级审计和跨 OS × 架构模拟不在脚本范围内，也不作为本仓库验收手段；用户要求扩大检查时，先说明局限与联网代价。
+- 本节的命令示例、退出码与 `--all` 规则与项目 `AGENTS.md` 的校验约定同源；修改任一处需同步另一处。
 
 ### 6. 交付
 
-给出：
-1. 修改文件、版本、平台/架构和关键安装/清理信息。
-2. SHA-256 与关键元数据的来源；单来源或未经安装包实测的限制。
-3. 执行的验证命令、退出码、失败/阻塞项。
-4. 用户跳过下载/运行验证时，说明 zap 的证据等级（源码/框架证据与触发条件），不冒称运行时验证通过。
-5. 是否提交；未获当轮授权时保持未提交。
+给出：修改文件、版本/平台/架构、摘要和元数据证据来源、关键安装/清理信息、验证命令与结果，以及未验证项。区分 API 摘要与实测摘要、离线审计与真实安装；说明 zap 的证据等级。没有当轮提交授权时不提交。
 
 ## 自检与回归
 
-- [ ] 类型、token、版本和 artifact 精确匹配。
-- [ ] 从模板创建的配方已删除未用注释行，占位符（尖括号）全部替换。
-- [ ] 摘要有来源，架构和系统要求不是推测。
-- [ ] app/binary/uninstall/zap 的关键路径有依据；用户选择运行验证时核对运行时路径；仅下载时依据源码/上游文档并明确未做运行时验证。
-- [ ] 没有跨版本套用元数据或删除用户文档的通配符。
-- [ ] 项目规则与必要联网授权边界已遵守。
-- [ ] 文件级审计、样式及 diff 检查通过，未知项明确披露。
+- [ ] 类型、token、版本和 artifact 精确匹配；模板占位符全部替换。
+- [ ] 摘要来源、架构、系统要求及 app/binary/uninstall/zap 路径有依据。
+- [ ] zap 删除影响已披露；未验证项没有冒称通过。
+- [ ] 项目规则与联网授权边界已遵守，README 仅含相关条目。
+- [ ] 文件级审计、样式及 diff 检查通过；失败/阻塞项明确说明。
 
-迁移或修改验证脚本后执行：
-
-```sh
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/validate_test.rb
-HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/tests/inspect_test.rb
-```
+迁移或修改验证脚本后，按第 5 步的条件选择 Justfile recipe 或底层等价命令执行回归测试。
 
 查看 [评估用例](references/evaluation.md) 检查触发准确性、联网边界与交付质量。
