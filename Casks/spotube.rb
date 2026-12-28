@@ -1,6 +1,6 @@
 cask "spotube" do
-  version "6.2.0"
-  sha256 "fa4d430bbcc32f6eadfd2f4ef265fcc6960873cd82798bf380c37206ce2b53f3"
+  version "6.3.0"
+  sha256 "e74716cd9936ef6ca4e5775ed9a0ab80fd32f27634bf608897d7805d250eac14"
 
   url "https://github.com/team-spotube/spotube/releases/download/v#{version}/Spotube-macos-apple-silicon.dmg"
   name "Spotube"
