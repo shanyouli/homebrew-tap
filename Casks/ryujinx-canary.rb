@@ -1,6 +1,6 @@
 cask "ryujinx-canary" do
-  version "1.4.11"
-  sha256 "d471823b974d1b770e1baf0c3e191dc67a7d17dbc22c080a80a2fccf85a5deb1"
+  version "1.4.18"
+  sha256 "cd2ac8986bbe89aeb3ff010dd6542141f4c883ae9ff2e9d73b9e64c91d086432"
 
   url "https://git.ryujinx.app/Ryubing/Canary/releases/download/#{version}/ryujinx-canary-#{version}-macos_arm64.app.tar.xz"
   name "Ryujinx"
