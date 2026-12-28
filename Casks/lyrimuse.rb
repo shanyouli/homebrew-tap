@@ -4,9 +4,9 @@ cask "lyrimuse" do
   # the app simply refused to launch (this cask was arm64-only until v1.5.0).
   arch intel: "-intel"
 
-  version "1.15.1"
-  sha256 arm:   "f4f4fff242259446a14c06cb52f48ef4fa4206fc5d9c52e081d8a39bd4eb89b7",
-         intel: "4f3e77dd14cb503590ca9bea381fd3afc96b40bfd9639f0e29a6c353d54811ae"
+  version "1.16.0"
+  sha256 arm:   "e6a94bd5b99db63d59a945a30dab2d8322970f9be655e5b2b20903f35dce2e3b",
+         intel: "ad43103768de3120be9853b4aa80ed906f9ba09c9ecb849223eeb96fa1278f0d"
 
   url "https://github.com/Yudaotor/lyrimuse/releases/download/v#{version}/Lyrimuse-v#{version}-macos#{arch}.zip"
   name "Lyrimuse"
