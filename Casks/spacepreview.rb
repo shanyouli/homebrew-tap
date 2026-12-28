@@ -1,9 +1,9 @@
 cask "spacepreview" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.10.27"
-  sha256 arm:   "7ae44271e95c6040673bde0b22d02b413d43e41d25b7419f2d0cdd6c8710dc63",
-         intel: "2373733c46f1bec0924ecfff6b50e291864343958a15dbb08a8a267d3ee8b8ec"
+  version "0.10.28"
+  sha256 arm:   "dd0c67e9c3b2f9f0b9d809e42fa98480f82417564942ae8ba63d44350a39f4ba",
+         intel: "004de206723c013ee189fc74e4ff2761c12720afb089ce055b1289a008416dc0"
 
   url "https://github.com/likehao19/SpacePreview/releases/download/v#{version}/SpacePreview-#{version}-macos-#{arch}.dmg"
   name "SpacePreview"
