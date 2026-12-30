@@ -15,7 +15,7 @@ cask "ccx-desktop" do
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "CCX Desktop.app"
 

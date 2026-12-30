@@ -68,7 +68,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [hammerspoon2](https://github.com/Hammerspoon/Hammerspoon2) hammerspoon 的重构版本基于 swift 和 js
 + [launchpadder](https://github.com/Molay/LaunchPadder) launchpad 排序工具。
 + [lite-edit](https://github.com/arietan/lite-edit) 轻量级、快速代码编辑器
-+ [LyricsX](https://github.com/MxIris-LyricsX-Project/LyricsX): 歌词显示工具
 + [Lyrimuse](https://github.com/Yudaotor/lyrimuse): Mac 桌面歌词：QQ音乐、网易云、酷狗、洛雪音乐逐字歌词，灵动岛、翻译、粤拼，LyricsX 替代
 + [macapk](https://github.com/kksimp/Mac.apk) 在 Apple Silicon Mac 上原生运行 Android 应用（非模拟器/虚拟机），仅支持 arm64，需 macOS 26.4+
 + [mind-map](https://github.com/wanglin2/mind-map) 思维导图
@@ -122,6 +121,7 @@ Thanks.
   - 存在多个 clash 客户端，仅保留一个正在使用的，故归档
 + [GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash) clash 客户端
   - 同上，仅保留一个正在使用的 clash 客户端，故归档
++ [LyricsX](https://github.com/MxIris-LyricsX-Project/LyricsX): 歌词显示工具(每次更新都需要使用 regx 重新匹配 version，另外 Lyrimuse 是个不错的替代工具)
 + [NextChat](https://github.com/ChatGPTNextWeb/ChatGPT-Next-Web): A cross-platform ChatGPT/Gemini UI 
   - 它自2.16.0 版本后没有提供对应的 app 下载包
 + [SimpleLive](https://github.com/xiaoyaocz/dart_simple_live): 简简单单的看直播
