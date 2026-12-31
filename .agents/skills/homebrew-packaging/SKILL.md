@@ -117,7 +117,9 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew ruby .agents/skills/homebrew-packaging/scripts/in
 
 若 `just` 或 `Justfile` 缺失，才使用上列等价底层命令；若两者都存在但 recipe 缺失，报告配置阻塞。recipe 执行返回失败时按其实际报错排查，不以直接运行底层命令重试。
 
-inspect 输出 app 名称、bundle ID、最低系统版本、架构、签名/公证状态、版本匹配和 zap 候选。名称以制品为准；最低系统版本记入交付说明，本仓库配方只写 `depends_on :macos`；签名证据用于决定是否写 Gatekeeper caveat。候选路径不是配方证据，不能仅凭 bundle ID 猜测清理项。
+inspect 输出 app 名称、bundle ID、最低系统版本、架构、签名/公证状态、版本匹配和 zap 候选。名称以制品为准；签名证据用于决定是否写 Gatekeeper caveat。候选路径不是配方证据，不能仅凭 bundle ID 猜测清理项。
+
+**最低系统版本取证顺序（硬约束）：** 只允许用 `just inspect <token> <arch>`（或 `just inspect-file` / `scripts/inspect.rb`）从制品 `Info.plist` 的 `LSMinimumSystemVersion` 取值，再按 [cask 编写准则](references/cask-guidelines.md) 的符号映射写入配方。不得用源码构建脚本、上游 plist、README 或发布说明作为最低版本依据。仅当 inspect 确实取不到（格式不支持、制品缺该键、下载失败等）时，才停下来用 questionnaire 询问用户是否允许改用源码/上游佐证，并在交付中标注该证据等级；未获允许前保持阻塞，不猜测补齐。
 
 **下载决策：**上游 cask 已提供适用版本的可靠 zap 时直接复用，不必为此单独下载。否则需下载 DMG 才能补齐元数据或验证时，使用 questionnaire 单选（附文件大小和目的）：① 下载并运行验证（推荐）；② 仅下载核验；③ 跳过，改用固定版本源码/上游文档证据并披露限制。用户已明确要求核验时不重复提问。运行未签名/未公证应用前说明风险；`--run --yes` 只删除本次运行新增的痕迹。
 
@@ -160,6 +162,10 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/v
 - 不重新生成审计命令，不复制出第二套验证实现。Homebrew 内部 API 变化时修复附带脚本并运行测试。
 - **Ruby gem cache first:** use the exact Homebrew Ruby executable for every inspection and install. Determine its ABI with `brew ruby -e 'print RbConfig::CONFIG["ruby_version"]'`; inspect `Gem.path`, `$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>`, and `Gem.user_dir`. Read the active Homebrew `Gemfile.lock` and compare current-platform locked versions against cached gemspecs; verify native extensions load under that Ruby. A cached gem directory with the wrong locked version or an extension built for another Ruby is not reusable. Do not run Bundler or the validator while any required dependency is missing/incompatible or may trigger implicit resolution. Reuse compatible cached gems first; if a required gem is genuinely absent, ask before network access. After authorization, install only missing locked gems with the same Homebrew Ruby and `--install-dir "$HOMEBREW_CACHE/vendor-bundle/ruby/<ruby_version>" --ignore-dependencies`, explicitly including locked transitive dependencies and the correct Darwin platform where needed. Recheck the complete lock set and extensions before validation.
 - **Nix-managed Homebrew:** identify it by whether active Homebrew files cannot safely accept the required local configuration—not by a missing gem or `require "rubocop"` failure. Never probe by writing to immutable files. If files cannot be changed, use a writable `cp -aL` temporary copy and change only that copy. First capture `brew ruby -e 'print Gem.ruby'` and verify that exact executable runs; verify the copy actually controls `HOMEBREW_LIBRARY_PATH` and `Gem.path` before continuing. Preserve Nix-injected variables unless their roles are understood; setting `HOMEBREW_LIBRARY` alone may be overwritten. If the runtime or wrapper cannot be redirected safely, stop and report the blocker; never edit `/nix/store` or guess another Ruby. Once paths are verified, redirect the copied `RUBY_BUNDLE_VENDOR_DIRECTORY` to the reusable Homebrew cache and establish any temporary style config inside the copy only. Then verify all locked dependencies/extensions and run the validator against explicit tap paths.
+  - Practical recipe (verified on macOS with nix-homebrew): `cp -aL /opt/homebrew/Library "$TMP/Library"` (and copy `bin/brew` to `$TMP/brew`). `cp -aL` inherits Nix's read-only file modes, so run `chmod -R u+w "$TMP"` before deleting or replacing anything, and `chmod u+w` the copied `brew` before editing it. Replace only `export HOMEBREW_LIBRARY="/opt/homebrew/Library"` in the copy with `$TMP/Library`; leave other Nix-exported vars intact.
+  - Replace `$TMP/Library/Homebrew/vendor/bundle/ruby` with a symlink to `$HOMEBREW_CACHE/vendor-bundle/ruby` (delete the copied tree first, after `chmod -R u+w`). This makes `Gem.path` resolve to the reusable cache and load locked gems such as `rubocop` without installing.
+  - The style run needs the Ruby style config, which lives at the *Library* root (one level above `Homebrew/`), not inside `Homebrew/`: copy `.rubocop.yml` and `tap_rubocop_style.yml` from the Nix Library root into `$TMP/Library/` or style fails with `Configuration file not found: $TMP/Library/.rubocop.yml`. `cp -aL /opt/homebrew/Library` does not carry these files because the active `/opt/homebrew/Library` is itself a symlink tree pointing at the Nix store.
+  - Confirm with `HOMEBREW_NO_AUTO_UPDATE=1 "$TMP/brew" ruby -e 'puts HOMEBREW_LIBRARY_PATH; puts Gem.path; require "rubocop"'` and expect the copy path plus the cache gem path, then run the repo `just` recipe with `PATH="$TMP:$PATH"` so the recipe's `brew` hits the copy.
 - Offline flags do not prevent dependency resolution from querying remote metadata. If the full compatible dependency set cannot be proven local, stop before validation and request authorization rather than allowing implicit network access.
 - tap 级审计和跨 OS × 架构模拟不在脚本范围内，也不作为本仓库验收手段；用户要求扩大检查时，先说明局限与联网代价。
 - 本节的命令示例、退出码与 `--all` 规则与项目 `AGENTS.md` 的校验约定同源；修改任一处需同步另一处。
@@ -171,7 +177,7 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew style .agents/skills/homebrew-packaging/scripts/v
 ## 自检与回归
 
 - [ ] 类型、token、版本和 artifact 精确匹配；模板占位符全部替换。
-- [ ] 摘要来源、架构、系统要求及 app/binary/uninstall/zap 路径有依据。
+- [ ] 摘要来源、架构、系统要求及 app/binary/uninstall/zap 路径有依据；最低 macOS 版本仅来自 `just inspect`（例外已获用户允许并在交付中标注）。
 - [ ] zap 删除影响已披露；未验证项没有冒称通过。
 - [ ] 项目规则与联网授权边界已遵守，README 仅含相关条目。
 - [ ] 文件级审计、样式及 diff 检查通过；失败/阻塞项明确说明。

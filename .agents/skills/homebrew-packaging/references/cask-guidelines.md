@@ -13,7 +13,7 @@
 
 - macOS 专属应用必须声明 `depends_on :macos`。
 - 单架构发行需明确声明架构依赖，例如 `depends_on arch: :arm64`。
-- 最低 macOS 版本从制品 `LSMinimumSystemVersion` 或适用版本的上游打包配置取证；本仓库统一只写 `depends_on :macos`，具体最低版本在交付说明中披露。
+- 最低 macOS 版本**只能**来自 `just inspect` 读到的制品 `LSMinimumSystemVersion`（取证顺序与例外见主流程 [`SKILL.md`](../SKILL.md) 第 3 步），并**写入配方**：制品给出 13.0 → `depends_on macos: :ventura`（对照 `MacOSVersion::RELEASES`：12 为 `:monterey`、14 为 `:sonoma`、15 为 `:sequoia`、26 为 `:tahoe`）。`brew audit --online` 的 `audit_min_os` 会读取制品 `LSMinimumSystemVersion`，若高于 `HOMEBREW_MACOS_OLDEST_ALLOWED`（当前 11）而配方未声明，CI 会报错并自动改写为对应符号；只写 `depends_on :macos`（等价最低 11）仅在制品本身要求 11 或更低时才正确。
 
 ## stanza 顺序
 
