@@ -1,6 +1,6 @@
 cask "runvitra" do
-  version "0.1.1"
-  sha256 "e541441dd5f9374ef3412e888491a308a57c85433820fed65eb47c5b5528c429"
+  version "0.1.2"
+  sha256 "d7b86d6cc1de6907e59b38735bf75c18be76c3180ba8f1a8b80960f4455a1809"
 
   url "https://github.com/hjxwz123/Runvitra/releases/download/v#{version}/Runvitra.zip"
   name "Runvitra"
@@ -12,7 +12,7 @@ cask "runvitra" do
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: :sonoma
 
   app "Runvitra.app"
 end
