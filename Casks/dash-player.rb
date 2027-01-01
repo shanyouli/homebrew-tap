@@ -1,6 +1,6 @@
 cask "dash-player" do
-  version "7.6.0"
-  sha256 "1d3c628d5bd90a606894c3079e7057c596695d4a853c5598331d08c336571793"
+  version "7.7.1"
+  sha256 "ccea2e6c4fe318a1ff0c43a3993261537f3c2ede2371c464412f4cddc0bafc3b"
 
   # NOTE: 某些 dash-player 没有打包对应 dmg
   url "https://github.com/solidSpoon/DashPlayer/releases/download/v#{version}/DashPlayer-#{version}-arm64.dmg"
