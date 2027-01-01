@@ -46,6 +46,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 
 ## Formula
 
++ [MangoDisk CLI](https://mangodisk.app/): 安全优先的 macOS 磁盘清理命令行工具
 + [Mole](https://github.com/tw93/Mole): 命令行清理工具，可以用来取代 Tencent Lemon
 + [yabai](https://github.com/asmvik/yabai) 平铺窗口管理工具,主要是为了获取最新git 版本
 
