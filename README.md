@@ -69,6 +69,8 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [launchpadder](https://github.com/Molay/LaunchPadder) launchpad 排序工具。
 + [lite-edit](https://github.com/arietan/lite-edit) 轻量级、快速代码编辑器
 + [Lyrimuse](https://github.com/Yudaotor/lyrimuse): Mac 桌面歌词：QQ音乐、网易云、酷狗、洛雪音乐逐字歌词，灵动岛、翻译、粤拼，LyricsX 替代
++ [Lino Browser](https://github.com/the-lino/LinoBrowser): 原生 WebKit 浏览器，支持 Space 隔离、按空间代理、扩展与 AI Agent
+
 + [macapk](https://github.com/kksimp/Mac.apk) 在 Apple Silicon Mac 上原生运行 Android 应用（非模拟器/虚拟机），仅支持 arm64，需 macOS 26.4+
 + [mind-map](https://github.com/wanglin2/mind-map) 思维导图
 + [mountmate](https://homielab.com/page/mountmate) 外接硬盘管理挂载管理工具
@@ -96,6 +98,8 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [Tangentry](https://github.com/mu-zi-lee/Tangentry): 本地优先的多平台内容阅读与笔记工具（仅支持 Apple Silicon）
 + [Torto](https://github.com/TortoTech/torto): 本地优先的电子书阅读器，提供专注阅读模式
 + [uPic](https://github.com/gee1k/uPic): 图床管理工具，最新版需要自己编译
++ [vproxy](https://github.com/mateo-ki/vproxy): 跨平台代理工作站，支持订阅解析、多内核与 HTTP API
+
 + [warden](https://github.com/SidhuK/WardenApp)
 + [WindInput](https://github.com/huanfeng/WindInput): macOS 输入法
 + [Zyplayer](https://github.com/Hiram-Wong/ZyPlayer): 跨平台桌面端视频资源播放器,免费高颜值. 

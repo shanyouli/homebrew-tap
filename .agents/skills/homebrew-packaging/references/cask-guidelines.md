@@ -8,6 +8,7 @@
 - 必填 stanza：`version`、`sha256`、`url`（可插值）、`name`、`desc`、`homepage`。
 - `desc` 以大写字母开头、不以 name 开头，用一句话说明功能；以本机 Homebrew 的 `Cask/Desc` cop 检查结果为准。`homepage` 带协议并以 `/` 结尾。
 - 只有上游同一 release 明确提供双架构包时才使用双架构：`arch arm: "arm64", intel: "x64"`，对应两个 SHA-256，URL 使用 `#{arch}`。不可推测缺失架构的 URL 或摘要。
+- 若同一 release 同时提供分别构建的 x64 与 arm64 包，默认只添加 arm64 包（`depends_on arch: :arm64`）；只有用户明确要求 Intel 支持时才加入 x64 分支。单个 universal 包按其真实架构支持处理，不视为两个独立包。
 
 ## 架构与系统要求
 
