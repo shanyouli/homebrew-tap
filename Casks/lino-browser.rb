@@ -1,4 +1,4 @@
-cask "lionbrowser" do
+cask "lino-browser" do
   version "1.8.1"
   sha256 "0f9b21ca1772c7051ec4424265a928d32c9906fd42974adffaf3c473a9835de8"
 

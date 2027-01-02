@@ -1,4 +1,4 @@
-cask "misterdownloadmanager" do
+cask "mister-download-manager" do
   version "0.6.1"
   sha256 "daf5bba9ac775323e5ed3413c12fdbe3aea82e6df35953121ccb45f3a02ec96f"
 

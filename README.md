@@ -67,6 +67,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [fmusic](https://github.com/wandercn/fmusic): 又一款 music
 + [Frame Player](https://github.com/frameplayer/frame-player): macOS 原生视频播放器（Frame Player 2 预发布版）
 + [Glim](https://github.com/glimapp/glim): 面向 AI 生成内容的多格式文件查看器，支持项目与数据文件
++ [GiliGili](https://github.com/mengdehong/GiliGili): Bilibili 视频播放与弹幕客户端（仅支持 Apple Silicon）
 + [GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) singBox 客户端
 + [hammerspoon2](https://github.com/Hammerspoon/Hammerspoon2) hammerspoon 的重构版本基于 swift 和 js
 + [HatchZip](https://hatchzip.dev/): 就地解压大体积归档，只需为解压后的内容预留空间
@@ -90,7 +91,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [noda](https://github.com/woodti/noda): 诺达画板 (Noda) — 纯 Swift 原生 macOS 无限白板与架构画图工具
 + [Nomo](https://github.com/nomo-md/nomo): 原生 Markdown 编辑器，仅支持 Apple Silicon
 + [NotFinder](https://github.com/PendelinP/NotFinder): 支持双栏管理与文件夹比较的 Finder 替代工具
-
 + [OpenIDEA](https://openidea.sh/): 受 IntelliJ IDEA 启发、以 Rust 重写的 IDE
 + [nuclear-music-player](https://nuclearplayer.com/): 开源流媒体音乐播放器
 + [petrichor](https://github.com/kushalpandya/Petrichor) 本地音乐播放器
@@ -102,7 +102,6 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [RPCS3](https://rpcs3.net/) ps3 模拟器
 + [Runvitra](https://github.com/hjxwz123/Runvitra): 原生 macOS 任务管理器
 + [RustyFiles](https://github.com/gelenmedya/rustyfiles): 支持标签页、双栏与服务器连接的文件管理器（需 macOS 26+）
-
 + [Ryujinx](https://ryujinx.org/): switch 模拟器
 + [Shuffle](https://github.com/WizenPainter/shuffle): 支持本地、网络与远程文件的文件管理器
 
@@ -120,6 +119,8 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [warden](https://github.com/SidhuK/WardenApp)
 + [WindInput](https://github.com/huanfeng/WindInput): macOS 输入法
 + [Zyplayer](https://github.com/Hiram-Wong/ZyPlayer): 跨平台桌面端视频资源播放器,免费高颜值. 
++ [Ziplyn](https://github.com/Astral-Yang/ziplyn): 桌面端压缩包管理与预览工具（仅支持 Apple Silicon）
+
 
 ## 部分安装脚本来源
 
