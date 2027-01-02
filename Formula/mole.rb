@@ -1,8 +1,8 @@
 class Mole < Formula
   desc "Comprehensive macOS cleanup and application uninstall tool"
   homepage "https://github.com/tw93/mole"
-  url "https://github.com/tw93/Mole/archive/refs/tags/V1.13.13.tar.gz"
-  sha256 "9e1b1a5eb0751430abe69f2f94c4df5f7ce88fba1eadf661bfa9cff7921794d5"
+  url "https://github.com/tw93/Mole/archive/refs/tags/V1.78.0.tar.gz"
+  sha256 "8dbf6321e74842f24182c0e9d161e84a2790640a0a7e27caa0860b30c9c50351"
   license "MIT"
 
   # Requires macOS-specific features
