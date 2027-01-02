@@ -66,17 +66,20 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [DashPlayer](https://github.com/solidSpoon/DashPlayer): 看视频学习双语
 + [fmusic](https://github.com/wandercn/fmusic): 又一款 music
 + [Frame Player](https://github.com/frameplayer/frame-player): macOS 原生视频播放器（Frame Player 2 预发布版）
++ [Glim](https://github.com/glimapp/glim): 面向 AI 生成内容的多格式文件查看器，支持项目与数据文件
 + [GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) singBox 客户端
 + [hammerspoon2](https://github.com/Hammerspoon/Hammerspoon2) hammerspoon 的重构版本基于 swift 和 js
 + [HatchZip](https://hatchzip.dev/): 就地解压大体积归档，只需为解压后的内容预留空间
 + [Kiri](https://github.com/libracoder/kiri): 虚拟机、容器与归档管理桌面应用
 + [launchpadder](https://github.com/Molay/LaunchPadder) launchpad 排序工具。
 + [lite-edit](https://github.com/arietan/lite-edit) 轻量级、快速代码编辑器
++ [Luvia](https://github.com/orbcast/luvia): 原生多端视频播放器，支持资源发现与媒体库
+
 + [Lyrimuse](https://github.com/Yudaotor/lyrimuse): Mac 桌面歌词：QQ音乐、网易云、酷狗、洛雪音乐逐字歌词，灵动岛、翻译、粤拼，LyricsX 替代
 + [Lino Browser](https://github.com/the-lino/LinoBrowser): 原生 WebKit 浏览器，支持 Space 隔离、按空间代理、扩展与 AI Agent
-
 + [macapk](https://github.com/kksimp/Mac.apk) 在 Apple Silicon Mac 上原生运行 Android 应用（非模拟器/虚拟机），仅支持 arm64，需 macOS 26.4+
 + [mind-map](https://github.com/wanglin2/mind-map) 思维导图
++ [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager): 多连接下载管理器，支持 BitTorrent、磁力链接与视频下载（仅支持 Apple Silicon）
 + [mountmate](https://homielab.com/page/mountmate) 外接硬盘管理挂载管理工具
 + [MrRSS](https://github.com/WCY-dt/MrRSS) modern, cross-platform, and free AI RSS reader.
 + [msnip](https://github.com/xy-tuoren/MSni): 截图工具
@@ -86,15 +89,23 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [neovide-pure](https://github.com/neovide/neovide): neovim 的 GUI 工具，将 nvim 和 neovide 分离
 + [noda](https://github.com/woodti/noda): 诺达画板 (Noda) — 纯 Swift 原生 macOS 无限白板与架构画图工具
 + [Nomo](https://github.com/nomo-md/nomo): 原生 Markdown 编辑器，仅支持 Apple Silicon
++ [NotFinder](https://github.com/PendelinP/NotFinder): 支持双栏管理与文件夹比较的 Finder 替代工具
+
++ [OpenIDEA](https://openidea.sh/): 受 IntelliJ IDEA 启发、以 Rust 重写的 IDE
 + [nuclear-music-player](https://nuclearplayer.com/): 开源流媒体音乐播放器
 + [petrichor](https://github.com/kushalpandya/Petrichor) 本地音乐播放器
 + [piliplus](https://github.com/bggRGjQaUbCoE/PiliPlus) 第三方 bilibili
 + [Puncta](https://github.com/Wsz-h/Puncta): 自定义访达右键菜单，支持快速新建文件、图片批处理与批量重命名
 + [Quickrecorder](https://github.com/lihaoyun6/QuickRecorder) QuickRecorder 录屏工具
 + [Rayburst](https://github.com/AnInsomniacy/rayburst): 开源下载管理器，支持 HTTP、BitTorrent、HLS 与 DASH
++ [Rox](https://rox.music/): 原生音乐播放器与音频可视化工具
 + [RPCS3](https://rpcs3.net/) ps3 模拟器
 + [Runvitra](https://github.com/hjxwz123/Runvitra): 原生 macOS 任务管理器
++ [RustyFiles](https://github.com/gelenmedya/rustyfiles): 支持标签页、双栏与服务器连接的文件管理器（需 macOS 26+）
+
 + [Ryujinx](https://ryujinx.org/): switch 模拟器
++ [Shuffle](https://github.com/WizenPainter/shuffle): 支持本地、网络与远程文件的文件管理器
+
 + [snapbox](https://snapbox.app/): 依赖 ollama.app 的 ai 本地客户端， 可以使用 api
 + [spacepreview](https://spacepreview.likh.cn/): 空格键文件预览工具，临时签名未公证，首启需放行 Gatekeeper
 + [spotube](https://github.com/KRTirtho/spotube): 使用 youtube 作为后端源的音乐播放器
