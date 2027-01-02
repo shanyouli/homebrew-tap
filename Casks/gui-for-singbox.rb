@@ -1,9 +1,9 @@
 cask "gui-for-singbox" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.30.0"
-  sha256 arm:   "b2fb6b8d3ba95e467cc8ed34e0599c8f986d0ee8fa935523c1d5f94569997bda",
-         intel: "8610de0d419497f462442b78254e1eb48c90d38998a899f11998f419dd20487f"
+  version "2.0.0-dev"
+  sha256 arm:   "5d04008fae8d5d5bb48b3ed01d7ae02f7952fbed177b176a1d1dc7f2a0a6fffd",
+         intel: "0fe3d4f6e970bf3a57b182dee2ff1b252be4f7a8e452db75ed005cbdcbf04d42"
 
   url "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v#{version}/GUI.for.SingBox-darwin-#{arch}.zip"
   name "gui-for-singbox"
@@ -16,7 +16,7 @@ cask "gui-for-singbox" do
     regex(/^v?(\d+(?:\.\d+)+(?:-(?:Alpha|dev)(?:(?:-|\.)\d+)?)?)$/i)
   end
 
-  depends_on macos:  :ventura
+  depends_on macos: :ventura
 
   app "GUI.for.SingBox.app"
 
