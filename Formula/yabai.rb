@@ -1,8 +1,8 @@
 class Yabai < Formula
   desc "Tiling window manager based on binary space partitioning"
   homepage "https://github.com/asmvik/yabai"
-  url "https://github.com/asmvik/yabai/releases/download/v7.1.16/yabai-v7.1.16.tar.gz"
-  sha256 "c4d5e31ad18afc8b46aa4cdaf5639088f044c72b3852787e9633db12d31a606b"
+  url "https://github.com/asmvik/yabai/releases/download/v7.1.25/yabai-v7.1.25.tar.gz"
+  sha256 "76f383841570bfe1e3fd24cedd9b1a4b804b43b0f39c86a951c97d187fc6b1b4"
   head "https://github.com/asmvik/yabai.git"
 
   depends_on :macos
