@@ -4,7 +4,7 @@ cask "neriplayer" do
 
   url "https://github.com/cwuom/NeriPlayer-Desktop/releases/download/NeriPlayer-#{version}/NeriPlayer_#{version}_aarch64-adhoc.dmg"
   name "NeriPlayer"
-  desc "Music player with lyrics and online sources"
+  desc "Music player with lyrics and online music sources"
   homepage "https://github.com/cwuom/NeriPlayer-Desktop/"
 
   livecheck do
@@ -17,8 +17,10 @@ cask "neriplayer" do
 
   app "NeriPlayer.app"
 
-  caveats <<~EOS
-    NeriPlayer is ad-hoc signed and not notarized. macOS may block it on first
-    launch; follow the release instructions to allow it in Privacy & Security.
-  EOS
+  zap trash: [
+    "~/Library/Application Support/moe.ouom.neriplayer.desktop",
+    "~/Library/Caches/moe.ouom.neriplayer.desktop",
+    "~/Library/Preferences/moe.ouom.neriplayer.desktop.plist",
+    "~/Library/WebKit/moe.ouom.neriplayer.desktop",
+  ]
 end
