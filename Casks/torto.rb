@@ -1,9 +1,9 @@
 cask "torto" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.12.0"
-  sha256 arm:   "66daf7c5aab647e2cde4a26048306b37fbd63eb489189f99807f20a2831d514e",
-         intel: "4c9c9407842fc5e3120ec7297d4efb078a789e7a65fb47b970e8c6e332f736b5"
+  version "0.12.1"
+  sha256 arm:   "9231ee05b54c594e7ec688dfbcd97c2f4e79348f48fe189f38f50ddb2ac436e3",
+         intel: "5be3b2bae0177f5cd33f83bce44637cbb06185e93816055e591fb6837c09fed0"
 
   url "https://github.com/TortoTech/torto/releases/download/v#{version}/Torto-#{version}-macos-#{arch}.dmg"
   name "Torto"
