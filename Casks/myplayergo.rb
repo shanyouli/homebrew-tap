@@ -1,9 +1,9 @@
 cask "myplayergo" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.2.5"
-  sha256 arm:   "c0b8ef192895ceb77bf17611c93a5b4cf9536bc1171e583addb5ecb7afe6f29e",
-         intel: "9089546a2b803c86b01fa6d7c6a55a08c974b7d983d1b2d900050e36b5b68e4f"
+  version "0.2.6"
+  sha256 arm:   "a258df5b0d2522e1eb9df7ff4431d150deeebd95e5241350b596b9207b9e5610",
+         intel: "2aece85697f125d809b99f9a99d88c8f5f62c8c54d9a2763491cd5910263f739"
 
   url "https://github.com/WhiteBr1ck/MyPlayerGO/releases/download/v#{version}/MyPlayerGO-#{version}-macos-#{arch}.dmg"
   name "MyPlayerGO"
