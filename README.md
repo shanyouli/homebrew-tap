@@ -69,6 +69,7 @@ echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut
 + [GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) singBox 客户端
 + [hammerspoon2](https://github.com/Hammerspoon/Hammerspoon2) hammerspoon 的重构版本基于 swift 和 js
 + [HatchZip](https://hatchzip.dev/): 就地解压大体积归档，只需为解压后的内容预留空间
++ [Kiri](https://github.com/libracoder/kiri): 虚拟机、容器与归档管理桌面应用
 + [launchpadder](https://github.com/Molay/LaunchPadder) launchpad 排序工具。
 + [lite-edit](https://github.com/arietan/lite-edit) 轻量级、快速代码编辑器
 + [Lyrimuse](https://github.com/Yudaotor/lyrimuse): Mac 桌面歌词：QQ音乐、网易云、酷狗、洛雪音乐逐字歌词，灵动岛、翻译、粤拼，LyricsX 替代
