@@ -1,6 +1,6 @@
 cask "windinput" do
-  version "0.136.0"
-  sha256 "d15270d2a513e3457eddb1e97557b5f08106d5a64b6516f75b7d7e21448c3ffc"
+  version "0.137.0"
+  sha256 "a33f443431f54aecb798ee865821e83db4d7ddeef78e41f857b13fa289102051"
 
   url "https://github.com/huanfeng/WindInput/releases/download/v#{version}/WindInput-#{version}-macOS.pkg"
   name "WindInput"
@@ -12,37 +12,20 @@ cask "windinput" do
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: :monterey
 
   pkg "WindInput-#{version}-macOS.pkg"
 
-  postflight_steps do
-    run "/bin/bash", args: ["-c", <<~EOS]
-      target="$HOME/Library/Application Support/WindInput/service/清风输入法服务"
-      link="$(brew --prefix)/bin/windinput"
-      if [ -L "$link" ] && [ "$(/usr/bin/readlink "$link")" = "$target" ]; then
-        exit 0
-      fi
-      if [ -e "$link" ] || [ -L "$link" ]; then
-        echo "Refusing to replace existing $link" >&2
-        exit 1
-      fi
-      /bin/ln -s "$target" "$link"
-    EOS
-  end
-
   uninstall_preflight_steps do
-    run "/bin/bash", args: [
-      "-c", "exec \"$HOME/Applications/卸载清风输入法.app/Contents/Resources/do_uninstall.sh\""
-    ], must_succeed: false
-  end
-
-  uninstall_postflight_steps do
     run "/bin/bash", args: ["-c", <<~EOS]
-      link="$(brew --prefix)/bin/windinput"
-      target="$HOME/Library/Application Support/WindInput/service/清风输入法服务"
-      if [ -L "$link" ] && [ "$(/usr/bin/readlink "$link")" = "$target" ]; then
-        /bin/rm "$link"
+      set -e
+      sudo /bin/rm -rf "/Library/Input Methods/WindInput.app"
+      if /usr/bin/grep -qF '# WindInput command line entry' /usr/local/bin/wind_input 2>/dev/null; then
+        sudo /bin/rm -f /usr/local/bin/wind_input
+      fi
+      uninstaller="$HOME/Applications/卸载清风输入法.app/Contents/Resources/do_uninstall.sh"
+      if [ -x "$uninstaller" ]; then
+        "$uninstaller"
       fi
     EOS
   end
@@ -53,6 +36,5 @@ cask "windinput" do
   caveats <<~EOS
     The installer is not notarized. If Gatekeeper blocks it, Control-click the package and choose Open.
     After installation, add WindInput in System Settings > Keyboard > Text Input > Edit.
-    macOS 12 or newer is required.
   EOS
 end
